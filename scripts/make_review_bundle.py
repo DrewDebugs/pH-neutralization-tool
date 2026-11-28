@@ -23,6 +23,10 @@ def test_output():
 
 
 def main():
+    dirty = subprocess.run(["git", "status", "--porcelain", "--", *FILES], cwd=ROOT,
+                           capture_output=True, text=True).stdout.strip()
+    if dirty:
+        sys.exit("Commit these files first, so the bundle's commit ID matches its content:\n" + dirty)
     # the last commit that changed anything in the bundle (not the review kit itself)
     commit = subprocess.run(["git", "log", "-1", "--format=%h", "--", *FILES], cwd=ROOT,
                             capture_output=True, text=True).stdout.strip()

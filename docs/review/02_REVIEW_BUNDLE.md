@@ -1,6 +1,6 @@
 # Review bundle: pH neutralization design & control tool
 
-Version: git commit `121de10`.  
+Version: git commit `c7c7dbf`.  
 Live site: https://drewdebugs.github.io/pH-neutralization-tool/  
 Repository: https://github.com/DrewDebugs/pH-neutralization-tool
 
@@ -11,7 +11,7 @@ Contents, in order: README, the original plan, hand calculations, reference chec
 ```text
 ............................................................Routh Kcu=0.0006264  simulated=0.0006268  (0.06%); Pu=53.87 s, sim=53.87 s
 ..Pade Kcu=0.0001898  simulated (true dead time)=0.0001863  (-1.82%); Pu=106.3, sim=107.5
-77 passed in 12.32s
+77 passed in 11.95s
 ```
 
 
