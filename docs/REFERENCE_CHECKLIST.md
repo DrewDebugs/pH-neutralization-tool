@@ -24,7 +24,7 @@ Google Books, publisher site), write the edition and page, and change the status
 
 - Number of stages required for a given influent pH.
 - Minimum residence time, or mixing-time / dead-time-to-residence-time ratios, for neutralization tanks.
-- Typical achievable control valve rangeability and resolution. (The tool's defaults —
-  50:1 and 0.5 % — are labeled "assumed"; replace them with vendor data or a cited value.)
+- Typical achievable control valve rangeability and resolution. The tool's defaults (100:1, 1 %) now come
+  from a real datasheet (ref. 13), an HVAC valve used as an example, not a general rule.
 - Intermediate set points of the default 2- and 3-stage designs (pH 4; pH 3 and 4.5) are
   illustrative choices made for this project, not literature values.

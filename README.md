@@ -156,7 +156,8 @@ Analysis limits:
   responses are expected.
 
 Design helper:
-- Valve rangeability (50:1) and resolution (0.5 %) defaults are assumed, not sourced.
+- Valve rangeability (100:1) and resolution (1 %) defaults come from a real datasheet (Honeywell VPI series),
+  but it is an HVAC water valve, not a caustic dosing valve: an example, not a design value.
 - The intermediate set points of the default 2- and 3-stage designs (pH 4; pH 3 and 4.5) are
   illustrative choices, not a literature rule (stated in `design.py`). With acetic acid present
   every default design is infeasible; finding a good mixed-acid staging is left open.

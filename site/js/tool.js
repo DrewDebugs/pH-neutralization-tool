@@ -122,11 +122,11 @@ function buildDesignForm() {
       field("design.F_min", "Flow min", "m³/h") + field("design.F_max", "Flow max", "m³/h") +
       field("design.Ca_min", "HCl min", "mol/L") + field("design.Ca_max", "HCl max", "mol/L") +
       field("design.Cw_min", "Acetic min", "mol/L") + field("design.Cw_max", "Acetic max", "mol/L")) +
-    group("Valve capability (assumed)",
+    group("Valve capability",
       field("design.valve_rangeability", "Rangeability", "max : min") +
       field("design.valve_resolution_pct", "Resolution", "% of max") +
       field("design.margin", "Sizing margin", "× max demand") +
-      `<p class="hint">Replace these with your valve vendor's data.</p>`) +
+      `<p class="hint">Defaults from a real datasheet (Honeywell VPI series: 100:1 rangeability, 1 % actuator resolution). It is an HVAC water valve, so replace these with data for your caustic dosing valve.</p>`) +
     group("Stages of each design", designTables, false);
 }
 

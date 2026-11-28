@@ -36,7 +36,10 @@ DEFAULTS = {
     "design": {
         "F_min": 18.0, "F_max": 36.0, "Ca_min": 0.002, "Ca_max": 0.02,
         "Cw_min": 0.0, "Cw_max": 0.0, "margin": 1.25,
-        "valve_rangeability": 50.0, "valve_resolution_pct": 0.5,
+        # Valve capability defaults from a real datasheet: Honeywell VPI series
+        # (rangeability 100:1, p. 2; actuator resolution 1:100 = 1 %, p. 10).
+        # It is an HVAC water valve: a real-world example, not a caustic-service design value.
+        "valve_rangeability": 100.0, "valve_resolution_pct": 1.0,
         "designs": {
             "1": [{"SP": 7.0, "band_low": 6.0, "band_high": 9.0, "CR": 1.0, "V": 10.0}],
             "2": [{"SP": 4.0, "band_low": 3.5, "band_high": 4.5, "CR": 1.0, "V": 10.0},

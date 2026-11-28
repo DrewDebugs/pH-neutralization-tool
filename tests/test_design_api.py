@@ -86,3 +86,14 @@ def test_A2_every_theory_entry_points_to_real_code():
     assert len(entries) == len(theory_map.ENTRIES)
     for e in entries:
         assert "def " in e["code"] and e["latex"]
+
+
+def test_default_design_verdicts_with_datasheet_valve():
+    """With the datasheet valve (100:1 rangeability, 1 % resolution), the default
+    1- and 2-stage designs need finer valve resolution than 1 %; only 3 stages pass."""
+    p = json.loads(api.defaults())
+    assert (p["design"]["valve_rangeability"], p["design"]["valve_resolution_pct"]) == (100.0, 1.0)
+    result = _strict_json(api.design("{}"))
+    assert [result[n]["feasible"] for n in ("1", "2", "3")] == [False, False, True]
+    stage1_of_2 = result["2"]["stages"][0]
+    assert stage1_of_2["rangeability_ok"] and not stage1_of_2["resolution_ok"]
