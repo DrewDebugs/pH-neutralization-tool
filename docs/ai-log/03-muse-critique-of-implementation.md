@@ -4,6 +4,8 @@
 - **Date:** 2026-11-28
 - **What it was given:** `docs/review/02_REVIEW_BUNDLE.md` (commit `c7c7dbf`; it also had the
   `121de10` copy) with `docs/review/03_CRITIQUE_AND_MODIFY_PROMPT.md`
+- **Prompt:** the student attached the bundle with the critique-and-modify prompt (not included in the pasted transcript)
+- **Full transcript:** [`docs/review/muse-transcript.md`](../review/muse-transcript.md)
 - **Its full response:** [`docs/review/critique-2-muse-of-implementation.md`](../review/critique-2-muse-of-implementation.md) (verbatim)
 - **Checked by Claude Code:** [`docs/review/NEXT_STEPS_after_critique_2.md`](../review/NEXT_STEPS_after_critique_2.md)
 
@@ -17,3 +19,9 @@ first two suggested fixes fail: a smaller disturbance still gives 3.80–10.47, 
 grid shows no PI tuning keeps one tank inside pH 6–8 for more than ~9 % of the hour. It also
 exposed two errors of Claude Code's: the "limit-cycles" caption and the "halve Kc" advice.
 Part 2 ("modify") produced no files, because it rated nothing critical or major.
+
+**Follow-up in the same chat:** shown Claude Code's re-check (`NEXT_STEPS_after_critique_2.md`),
+Muse spot-checked it and agreed: Ca +5 % still gives 3.80–10.47; 6 tunings all 91–92 % outside
+pH 6–8; the 180-min run ends at exactly 7.00. It called the adopted fix "the right one" and the two
+Claude Code errors "real". It declined to do step B (its own build) in that chat, correctly: it had
+already seen the brief, the implementation and the critique, so its build would not be independent.

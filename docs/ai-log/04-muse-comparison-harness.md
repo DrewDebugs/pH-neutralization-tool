@@ -2,7 +2,8 @@
 
 - **Tool / model:** Muse (same chat as critiques 1 and 2)
 - **Date:** 2026-11-28
-- **Prompt:** _(to be added: the student will supply Muse's full prompts)_
+- **Prompt (verbatim):** `Write the code to compare`
+- **Full transcript:** [`docs/review/muse-transcript.md`](../review/muse-transcript.md)
 - **What it delivered:** a harness to run the same reference cases on two builds
   (`compare_builds.py`, `compare_runner.py`, `README_compare.md`), kept verbatim in
   [`docs/review/muse-harness-original/`](../review/muse-harness-original/README_compare.md).

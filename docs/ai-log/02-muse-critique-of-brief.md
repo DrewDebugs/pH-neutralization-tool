@@ -9,6 +9,7 @@
 Critique the plan
 ```
 
+- **Full transcript:** [`docs/review/muse-transcript.md`](../review/muse-transcript.md) (verbatim, as supplied by the student)
 - **Its full response:** [`docs/review/critique-1-muse-of-brief.md`](../review/critique-1-muse-of-brief.md)
   (verbatim). Its chat summary: "First thing to be clear about: what you uploaded isn't a plan
   yet. It's a reproduction protocol plus the project brief… Verdict: do not build from this

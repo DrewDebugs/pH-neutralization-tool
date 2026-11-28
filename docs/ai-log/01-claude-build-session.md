@@ -238,6 +238,8 @@ Prompts are verbatim. Several were screenshots or files only; those are describe
 | 28 | `make an md of what is next based on this critique from Muse` [file: Muse's critique 2] | Every claim re-checked; Muse's fixes (a) and (b) shown not to work; next-steps file |
 | 29 | `What do I give to an AI with no memory make me an exact md with what to give an AI with no memory and I will give it to Gemini` | Gemini review kit (independent build first, then critique and comparison) |
 | 30 | `make sure you are adding all these comparisons to the website` / `under the AI section` | AI Process and Model Comparison pages built from these logs |
+| 31 | `The muse files. Compare and improve make sure to add all this to the website and I will grab the full Muse prompts for you when ready. Same the Gemini files.` [files: Muse's comparison harness; Gemini's plan] | Harness re-checked and improved (planted-bug test); Gemini plan compared; critique-2 fixes applied; logs 04–05 |
+| 32 | `Muse prompts:` [pasted Muse transcript] | Transcript saved verbatim; logs 02–04 completed; Muse's edition details recorded as unverified |
 
 ---
 
