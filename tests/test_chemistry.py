@@ -119,3 +119,20 @@ def test_W4_sodium_acetate_equivalence_point():
     expected = 14 + math.log10(oh)
     assert expected == pytest.approx(8.73, abs=0.02)
     assert solve_pH(0.0, C, C) == pytest.approx(expected, abs=0.02)
+
+
+def test_charge_balance_matches_published_cubic_form():
+    """Independent cross-check against Sira-Ramirez & Pernia-Espinoza (IFAC DYCOPS 2001),
+    Eq. (3): the NaOH + acetic acid charge balance written as a cubic in y = [H+].
+
+    With x1 = sodium and x2 = total acetate (the paper's own definitions), the cubic is
+        y^3 + (Ka + x1) y^2 + [Ka (x1 - x2) - Kw] y - Ka Kw = 0.
+    NOTE: Eq. (3) as printed has x1 and x2 swapped; taken literally it gives pH 13 for
+    pure acetic acid. This test uses the corrected form and solves it with numpy.roots.
+    """
+    for x1 in np.linspace(0.0, 0.2, 21):            # sodium, mol/L
+        for x2 in (1e-4, 0.01, 0.1):                # total acetate, mol/L
+            roots = np.roots([1.0, KA_ACETIC + x1, KA_ACETIC * (x1 - x2) - KW, -KA_ACETIC * KW])
+            y = [r.real for r in roots if abs(r.imag) < 1e-12 * abs(r) and r.real > 0]
+            assert len(y) == 1                       # exactly one physical root
+            assert solve_pH(0.0, x1, x2) == pytest.approx(-math.log10(y[0]), abs=1e-6)
