@@ -7,7 +7,9 @@ showed the original could not catch an error in the process-gain formula:
   * expected gains are now computed by an INDEPENDENT method (a precise central finite
     difference of the reference pH), not by the same formula the build uses (eq. T3);
   * buffered (acetic acid) gain cases were added: the original only had strong acid,
-    where the weak-acid term of the formula is zero.
+    where the weak-acid term of the formula is zero;
+  * a runner may declare cases its build cannot represent ("unsupported", with a reason):
+    they are reported as N/A, not as failures, and each build gets its own verdict column.
 
 Usage:
     python3 compare_builds.py --a <build-A>/src --b <build-B>/src
@@ -283,7 +285,7 @@ def fmt(value):
 
 
 def compare_designs(a, b):
-    """Compare design dicts; returns list of (name, exp, A, B, verdict)."""
+    """Compare design dicts; returns (name, expected, A, B, ok_A, ok_B) rows."""
     rows = []
     for n in ("1", "2", "3"):
         exp = DESIGN_EXPECTED[n]
@@ -291,8 +293,7 @@ def compare_designs(a, b):
         fa = da["feasible"] if da else None
         fb = db["feasible"] if db else None
         rows.append((f"design_{n}_feasible", exp["feasible"], fa, fb,
-                     fa == exp["feasible"]
-                     and (fb is None or fb == exp["feasible"])))
+                     fa == exp["feasible"], fb == exp["feasible"]))
         for k, exp_stage in enumerate(exp["stages"]):
             sa = da["stages"][k] if da and k < len(da["stages"]) else None
             sb = db["stages"][k] if db and k < len(db["stages"]) else None
@@ -301,15 +302,14 @@ def compare_designs(a, b):
                 va = sa[key] if sa else None
                 vb = sb[key] if sb else None
                 if exp_v is not None:
-                    ok = (va is not None and within(va, exp_v, 0.05, "rel")
-                          and (vb is None or within(vb, exp_v, 0.05, "rel")))
-                    rows.append((f"design_{n}_stage{k+1}_{key}", exp_v, va, vb, ok))
+                    rows.append((f"design_{n}_stage{k+1}_{key}", exp_v, va, vb,
+                                 va is not None and within(va, exp_v, 0.05, "rel"),
+                                 vb is not None and within(vb, exp_v, 0.05, "rel")))
                 else:
-                    ok = (va is not None and vb is not None
-                          and within(va, vb, 0.05, "rel")) if (va is not None
-                          and vb is not None) else (va is not None)
-                    rows.append((f"design_{n}_stage{k+1}_{key} (A-vs-B)",
-                                 None, va, vb, ok))
+                    agree = va is not None and vb is not None and within(va, vb, 0.05, "rel")
+                    single = vb is None and b is None
+                    rows.append((f"design_{n}_stage{k+1}_{key} (A-vs-B)", None, va, vb,
+                                 va is not None and (agree or single), vb is not None and agree))
     return rows
 
 
@@ -348,48 +348,64 @@ def main():
     DESIGN_EXPECTED["1"]["stages"][0]["resolution_pct"] = \
         ref_single_stage_resolution()
 
-    rows = []  # (name, expected, A, B, ok)
-    n_pass = n_fail = 0
+    unsupported = {k: (results[k] or {}).get("unsupported", {}) for k in ("A", "B")}
+
+    def verdict(label, name, value, ok):
+        base = name.replace(" (A-vs-B)", "")
+        if label == "B" and results["B"] is None:
+            return "—"
+        if base in unsupported[label]:
+            return "N/A"
+        return "PASS" if ok else "FAIL"
+
+    rows = []  # (name, expected, A, B, verdict_A, verdict_B)
     for name, exp, tol, kind in cases:
         va = results["A"]["cases"].get(name)
         vb = results["B"]["cases"].get(name) if results["B"] else None
-        ok_a = va is not None and within(va, exp, tol, kind)
-        ok_b = vb is None or within(vb, exp, tol, kind)
-        ok = ok_a and ok_b
-        rows.append((name, exp, va, vb, ok))
+        rows.append((name, exp, va, vb, verdict("A", name, va, within(va, exp, tol, kind)),
+                     verdict("B", name, vb, within(vb, exp, tol, kind))))
     design_a = results["A"]["cases"].get("design")
     design_b = results["B"]["cases"].get("design") if results["B"] else None
-    rows.extend(compare_designs(design_a, design_b))
+    for name, exp, va, vb, ok_a, ok_b in compare_designs(design_a, design_b):
+        if name.endswith("(A-vs-B)") and name.replace(" (A-vs-B)", "") in unsupported["B"]:
+            ok_a = va is not None          # nothing to cross-check against: judge A on its own
+        rows.append((name, exp, va, vb, verdict("A", name, va, ok_a), verdict("B", name, vb, ok_b)))
     if args.slow:
         # Sim vs Routh is a within-build check (5 % in the plan's test L5).
-        va = results["A"]["cases"].get("Kcu_sim_SP4")
-        vr = results["A"]["cases"].get("Kcu_routh_SP4_slow")
-        if va is not None and vr:
-            rows.append(("Kcu_sim_vs_routh_SP4 (A)", vr, va, None,
-                         within(va, vr, 0.05, "rel")))
-        vb = results["B"]["cases"].get("Kcu_sim_SP4") if results["B"] else None
-        vr_b = results["B"]["cases"].get("Kcu_routh_SP4_slow") if results["B"] else None
-        if vb is not None and vr_b:
-            rows.append(("Kcu_sim_vs_routh_SP4 (B)", vr_b, vb, None,
-                         within(vb, vr_b, 0.05, "rel")))
+        for label in ("A", "B"):
+            res = results[label]
+            if not res:
+                continue
+            vs, vr = res["cases"].get("Kcu_sim_SP4"), res["cases"].get("Kcu_routh_SP4_slow")
+            name = f"Kcu_sim_vs_routh_SP4 ({label})"
+            ok = vs is not None and bool(vr) and within(vs, vr, 0.05, "rel")
+            v = verdict(label, "Kcu_sim_vs_routh_SP4", vs, ok)
+            rows.append((name, vr, vs if label == "A" else None, vs if label == "B" else None,
+                         v if label == "A" else "—", v if label == "B" else "—"))
 
-    print(f"{'case':42s} {'expected':>14s} {'A':>14s} "
-          f"{'B':>14s}  verdict")
-    for name, exp, va, vb, ok in rows:
-        print(f"{name:42s} {fmt(exp):>14s} {fmt(va):>14s} "
-              f"{fmt(vb):>14s}  {'PASS' if ok else 'FAIL'}")
-        if ok:
-            n_pass += 1
-        else:
-            n_fail += 1
-    for label, res in (("A", results["A"]), ("B", results["B"])):
+    print(f"{'case':42s} {'expected':>12s} {'A':>12s} {'B':>12s}  {'A':>4s}  {'B':>4s}")
+    counts = {"A": {}, "B": {}}
+    for name, exp, va, vb, ra, rb in rows:
+        print(f"{name:42s} {fmt(exp):>12s} {fmt(va):>12s} {fmt(vb):>12s}  {ra:>4s}  {rb:>4s}")
+        for label, r in (("A", ra), ("B", rb)):
+            counts[label][r] = counts[label].get(r, 0) + 1
+    for label in ("A", "B"):
+        res = results[label]
         if res and res.get("error"):
             print(f"build {label} ERROR: {res['error']}")
-            n_fail += 1
-    print(f"\n{n_pass} passed, {n_fail} failed "
-          f"({len(rows)} cases)")
-    report = {"cases": [{"name": n, "expected": e, "A": va, "B": vb,
-                         "pass": bool(ok)} for n, e, va, vb, ok in rows],
+            counts[label]["FAIL"] = counts[label].get("FAIL", 0) + 1
+        if res:
+            c = counts[label]
+            print(f"build {label}: {c.get('PASS', 0)} pass, {c.get('FAIL', 0)} fail, "
+                  f"{c.get('N/A', 0)} not supported by this build")
+    for label in ("A", "B"):
+        for name, why in sorted(unsupported[label].items()):
+            print(f"  N/A in {label}: {name}: {why}")
+    n_fail = counts["A"].get("FAIL", 0) + counts["B"].get("FAIL", 0)
+    n_pass = counts["A"].get("PASS", 0) + counts["B"].get("PASS", 0)
+    report = {"cases": [{"name": n, "expected": e, "A": va, "B": vb, "verdict_A": ra,
+                         "verdict_B": rb} for n, e, va, vb, ra, rb in rows],
+              "unsupported": unsupported,
               "errors": {k: v.get("error") for k, v in results.items()
                          if v and v.get("error")},
               "passed": n_pass, "failed": n_fail}

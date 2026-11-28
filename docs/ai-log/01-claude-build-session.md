@@ -240,6 +240,7 @@ Prompts are verbatim. Several were screenshots or files only; those are describe
 | 30 | `make sure you are adding all these comparisons to the website` / `under the AI section` | AI Process and Model Comparison pages built from these logs |
 | 31 | `The muse files. Compare and improve make sure to add all this to the website and I will grab the full Muse prompts for you when ready. Same the Gemini files.` [files: Muse's comparison harness; Gemini's plan] | Harness re-checked and improved (planted-bug test); Gemini plan compared; critique-2 fixes applied; logs 04–05 |
 | 32 | `Muse prompts:` [pasted Muse transcript] | Transcript saved verbatim; logs 02–04 completed; Muse's edition details recorded as unverified |
+| 33 | `and give me what I need to confirm` [file: Gemini's code] | Gemini's code run in isolation and compared (its tests 6/10; harness 24 pass / 4 fail / 25 N/A vs ours 53/53); one idea adopted as a test; log 06 |
 
 ---
 

@@ -70,3 +70,23 @@ def test_reagent_for_pH_inverts_mixing(influent):
 def test_unreachable_target_raises(influent):
     with pytest.raises(ValueError):
         reagent_for_pH(influent, 0.001, 11.5)    # 0.001 M NaOH is only pH 11
+
+
+@pytest.mark.parametrize("Ca, Cw, CR", [(0.01, 0.0, 1.0), (0.002, 0.01, 1.0), (0.002, 0.01, 0.01)])
+@pytest.mark.parametrize("target", [4.0, 4.76, 6.0, 7.0, 8.0])
+def test_reagent_flow_matches_closed_form(Ca, Cw, CR, target):
+    """Independent check of the bisection in reagent_for_pH, idea from Gemini's build.
+
+    At a FIXED target pH, alpha, [H+] and [OH-] are fixed, and the charge balance after mixing
+    is linear in FR:  F*Ca - FR*CR = (F + FR)*(h - oh) - alpha*F*Cw   (influent has no Na), so
+        FR = F * (Ca + alpha*Cw - (h - oh)) / (CR + h - oh).
+    (Gemini's version also subtracted alpha*Cw in the denominator, which is wrong with any
+    weak acid present: with 0.01 M NaOH it asked for 91,470 m3/h instead of 43 m3/h at pH 8.)
+    """
+    from phsim.chemistry import fraction_ionized
+    from phsim.constants import KW
+    F = 0.01
+    h = 10.0 ** -target
+    oh, alpha = KW / h, fraction_ionized(target)
+    closed = F * (Ca + alpha * Cw - (h - oh)) / (CR + h - oh)
+    assert reagent_for_pH(influent_stream(F, Ca, Cw), CR, target) == pytest.approx(closed, rel=1e-9)

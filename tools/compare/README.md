@@ -10,6 +10,8 @@ The copy here was improved by Claude Code (see "Changes" below) and runs in CI o
 
 - `compare_builds.py`: the harness. Standard library only. Holds the expected values
   (hand calculations and independent reference computations; it never imports either build).
+- `compare_runner_gemini.py`: the same cases for Gemini's build (its API, its units); cases its
+  model cannot represent are declared "unsupported" and reported as N/A, not FAIL.
 - `compare_runner.py`: runs the cases against **one** build in a subprocess and prints JSON.
   Everything build-specific is in its ADAPTER section, so another build with a different API
   gets its own runner (`--runner-b`), while the expected values stay fixed.
