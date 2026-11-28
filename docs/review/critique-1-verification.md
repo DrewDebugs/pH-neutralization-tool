@@ -1,6 +1,6 @@
 # Verification of critique 1 (Muse, 2026-11-28)
 
-**What was critiqued:** only `01_REQUIREMENTS_PROMPT.md` (the original brief plus the
+**What was critiqued:** only `archive/01_REQUIREMENTS_PROMPT.md` (the original brief plus the
 reproduction instructions), with the prompt "Critique the plan". The reviewer did not see the
 plan, code, tests or review bundle, and says so in its §6. So this is a critique of the
 **brief**, not of the implementation. Its points were then checked against the actual project.

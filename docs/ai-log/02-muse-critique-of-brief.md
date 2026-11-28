@@ -2,7 +2,7 @@
 
 - **Tool / model:** Muse (as named in its own output)
 - **Date:** 2026-11-28
-- **What it was given:** `docs/review/01_REQUIREMENTS_PROMPT.md` only
+- **What it was given:** `docs/review/archive/01_REQUIREMENTS_PROMPT.md` only
 - **Prompt (verbatim):**
 
 ```text
