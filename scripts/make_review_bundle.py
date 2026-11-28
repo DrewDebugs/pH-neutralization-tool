@@ -23,11 +23,12 @@ def test_output():
 
 
 def main():
-    commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT,
+    # the last commit that changed anything in the bundle (not the review kit itself)
+    commit = subprocess.run(["git", "log", "-1", "--format=%h", "--", *FILES], cwd=ROOT,
                             capture_output=True, text=True).stdout.strip()
     parts = [
         "# Review bundle: pH neutralization design & control tool\n",
-        f"Version: git commit `{commit}` (tag `v1.0-pre-critique`).  ",
+        f"Version: git commit `{commit}`.  ",
         "Live site: https://drewdebugs.github.io/pH-neutralization-tool/  ",
         "Repository: https://github.com/DrewDebugs/pH-neutralization-tool\n",
         "Contents, in order: README, the original plan, hand calculations, reference checklist, "

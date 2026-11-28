@@ -1,6 +1,6 @@
 # How to run the outside-AI review
 
-Version under review: tag `v1.0-pre-critique`.
+Version under review: commit `121de10` (https://github.com/DrewDebugs/pH-neutralization-tool/tree/121de10).
 
 1. **Open a fresh chat** with the other AI. Write down the model name/version and the date.
 2. **Step 1 (independent build):** follow `01_REQUIREMENTS_PROMPT.md`. Do NOT attach the bundle
