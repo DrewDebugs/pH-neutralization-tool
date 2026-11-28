@@ -6,7 +6,7 @@ student. **Per the kit** = the prompt the student was instructed to send
 
 - Model: Gemini, selector on **"Auto"** (exact model not shown)
 - Date: 2026-11-28
-- Step 3 (Gemini's critique of this project): still to come
+- Step 3 (Gemini's critique of this project): done, see section 7
 
 ---
 
@@ -98,7 +98,7 @@ DELIVERABLES OF THIS PLAN
 > 3. Routh–Hurwitz with dead time: Since Routh–Hurwitz requires a rational polynomial in $s$, should we approximate transport dead time with a 1st-order Padé approximation (clearly labeled as approximate), or analyze the delay-free / lumped-lag system first and treat dead time via simulation / phase margin?
 > 4. Target scope / cuts: Anything specific you already know you want in or out (for example, keeping the design helper purely algebraic/heuristic vs. running multi-stage dynamic simulations inside the recommender)?
 
-## 3. Student → Gemini: answers (per the kit, to be confirmed)
+## 3. Student → Gemini: answers (per the kit; the student confirmed answering question 4 with "something like use your judgement", to see what Gemini would choose)
 
 1. Acidic influent only: HCl, and later acetic acid. Reagent: NaOH.
 2. Plotly.js
@@ -124,9 +124,16 @@ tests and the website locally, and the output you expect from the tests.
 
 ## 6. Gemini → student: the code (verbatim, as uploaded)
 
-See [`gemini-2-code.md`](gemini-2-code.md): five Python modules and four test files. The upload has
-no website files, run commands or expected test output; the student is asked whether Gemini gave
-any of these.
+See [`gemini-2-code.md`](gemini-2-code.md): five Python modules and four test files. Gemini also gave
+run commands ([`gemini-files/run_commands.sh.txt`](gemini-files/run_commands.sh.txt)), an expected test
+output, **"10 passed in <1s"** ([`gemini-files/expected_test_output.txt`](gemini-files/expected_test_output.txt);
+in fact 4 fail and the run takes ~10 s), and two test files again with comments
+([`gemini-files/`](gemini-files/test_linear_control.py)). No website files: its run commands serve a
+`web/` folder that it never delivered.
+
+## 7. Student → Gemini: "give critique", then "of the project" (with the review bundle `78c97da`)
+
+Gemini's two replies, verbatim: [`gemini-3-critique.md`](gemini-3-critique.md).
 
 ---
 

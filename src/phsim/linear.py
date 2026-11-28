@@ -99,7 +99,7 @@ def characteristic_polynomial(Kc, Kp, tau, tau_v, tau_m, theta=0.0, tauI=math.in
 
 
 # ----------------------------------------------------------- Routh-Hurwitz
-def routh_array(coeffs, eps=1e-12):
+def routh_array(coeffs, eps=None):
     """Build the Routh array (one list per row, rows s^n down to s^0).
 
     Row 1: a_n, a_(n-2), ...   Row 2: a_(n-1), a_(n-3), ...
@@ -107,7 +107,12 @@ def routh_array(coeffs, eps=1e-12):
     r2 = one row up) -- the textbook rule:
         new[j] = (r2[0]*r1[j+1] - r1[0]*r2[j+1]) / r2[0]
     A zero in the first column is replaced by a tiny eps (standard trick).
+    eps is RELATIVE to the size of the coefficients (1e-12 x the largest one): a fixed
+    absolute value can be larger than the coefficients themselves and flip the verdict
+    (found by Gemini's review: x1e-15 scaling turned an unstable case "stable").
     """
+    if eps is None:
+        eps = 1e-12 * max(abs(c) for c in coeffs)
     n = len(coeffs) - 1
     width = n // 2 + 1
     row1 = [float(c) for c in coeffs[0::2]] + [0.0] * width

@@ -114,3 +114,16 @@ def test_ziegler_nichols_pi_is_stable_in_linear_model():
     Kc, tauI = ziegler_nichols_pi(Kcu, Pu)
     assert is_stable(characteristic_polynomial(Kc, Kp, tau, tau_v, tau_m, 0.0, tauI))
     assert not is_stable(characteristic_polynomial(1.5 * Kcu, Kp, tau, tau_v, tau_m, 0.0, tauI))
+
+
+@pytest.mark.parametrize("scale", [1.0, 1e-15, 1e-9, 1e9, 1e15])
+def test_routh_epsilon_case_is_scale_independent(scale):
+    """Textbook epsilon case: s^4 + s^3 + 2s^2 + 2s + 3 has a zero in the first column and two
+    right-half-plane roots. Multiplying every coefficient by a constant does not move the roots,
+    so the verdict must not change (with a fixed eps = 1e-12 it did at scale 1e-15; found by
+    Gemini's review)."""
+    coeffs = [scale * c for c in (1.0, 1.0, 2.0, 2.0, 3.0)]
+    assert max(np.roots(coeffs).real) > 0
+    assert not is_stable(coeffs)
+    stable = [scale * c for c in (1.0, 2.0, 3.0, 1.0)]          # a2 a1 > a3 a0: stable cubic
+    assert is_stable(stable)

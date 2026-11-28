@@ -1,0 +1,9 @@
+# 1. Install dependencies (including pytest, numpy, scipy)
+pip install -r requirements.txt
+
+# 2. Run pytest with PYTHONPATH pointing to src
+PYTHONPATH=src pytest -v
+
+# 3. Serve the static website locally (e.g., from web/)
+python -m http.server 8000 --directory web
+# Then open http://localhost:8000/tool.html in your browser

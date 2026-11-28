@@ -158,6 +158,10 @@ Chemistry scope versus real plants:
 Analysis limits:
 - Routh–Hurwitz is applied to the linearized loop at one operating point; far from it the
   nonlinear loop can behave differently (that is the point of the tool, but it is a limit).
+- Each stage's loop is linearized on its own. For the linear model this is exact (stage k never
+  affects stages upstream, so the poles are the union of each loop's poles), but nonlinear
+  stage-to-stage excursions and valve saturation across stages show up only in simulation
+  (point raised in Gemini's review).
 - Dead time enters Routh only through a 1st-order Padé approximation (1.8 % error in test L7).
 - Ziegler–Nichols tuning is aggressive (aims for quarter-amplitude decay); oscillatory
   responses are expected.

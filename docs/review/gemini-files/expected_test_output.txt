@@ -1,0 +1,12 @@
+tests/test_equilibrium.py::test_strong_acid_equivalence_and_known_points PASSED
+tests/test_equilibrium.py::test_weak_acid_half_equivalence_equals_pka PASSED
+tests/test_equilibrium.py::test_process_gain_peaks_near_equivalence_and_matches_fd PASSED
+tests/test_dynamics.py::test_dynamic_reaches_algebraic_steady_state[1] PASSED
+tests/test_dynamics.py::test_dynamic_reaches_algebraic_steady_state[2] PASSED
+tests/test_dynamics.py::test_dynamic_reaches_algebraic_steady_state[3] PASSED
+tests/test_dynamics.py::test_anti_windup_prevents_excessive_integral_growth_under_saturation PASSED
+tests/test_linear_control.py::test_routh_hurwitz_kc_bound_shrinks_near_equivalence PASSED
+tests/test_linear_control.py::test_p_only_oscillation_onset_matches_routh_bound PASSED
+tests/test_design_helper.py::test_design_helper_rangeability_and_staging PASSED
+
+10 passed in <1s

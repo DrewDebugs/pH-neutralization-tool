@@ -30,6 +30,10 @@ async function renderDoc(path, target) {
     const href = a.getAttribute("href");
     if (/^https?:/.test(href)) { a.target = "_blank"; a.rel = "noopener"; return; }
     if (href.endsWith(".md")) a.href = "doc.html?f=" + encodeURIComponent(resolveDocPath(path, href));
+    else if (!href.startsWith("#")) {      // code, text, folders: show them on GitHub
+      a.href = "https://github.com/DrewDebugs/pH-neutralization-tool/blob/main/" + resolveDocPath(path, href);
+      a.target = "_blank"; a.rel = "noopener";
+    }
   });
 }
 

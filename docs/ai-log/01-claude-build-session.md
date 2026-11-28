@@ -243,6 +243,7 @@ Prompts are verbatim. Several were screenshots or files only; those are describe
 | 33 | `and give me what I need to confirm` [file: Gemini's code] | Gemini's code run in isolation and compared (its tests 6/10; harness 24 pass / 4 fail / 25 N/A vs ours 53/53); one idea adopted as a test; log 06 |
 | 34 | `Gemini just says auto` | Gemini's model recorded as "Auto" (automatic selection; exact model unknown) |
 | 35 | [pasted Gemini's four clarifying questions] `ALL Gemini prompts and everything it responded` | Gemini transcript assembled (verbatim parts marked; kit prompts marked for confirmation) |
+| 36 | [files: Gemini's run commands, expected test output, two test files, the code again; Gemini's critique of this project] `I told it something like use its judgement for the 4 question because I wanted to see what it would come up with. All the files in the Gemini chat.` [then the review bundle Gemini used] | Files saved; claimed test output checked (wrong: 4 fail); critique verified; Routh epsilon fixed with a test; log 07 |
 
 ---
 
