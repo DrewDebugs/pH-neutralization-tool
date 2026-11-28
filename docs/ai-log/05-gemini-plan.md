@@ -1,6 +1,6 @@
 # AI log 5: Gemini's plan (independent build, step 1)
 
-- **Tool / model:** Gemini _(model version to be added by the student)_
+- **Tool / model:** Gemini, model selector set to **"Auto"** (Gemini picks the model automatically; the specific model is not shown to the user)
 - **Date:** 2026-11-28
 - **Given:** only the student's original prompt (step 1 of
   [`GEMINI_REVIEW_KIT.md`](../review/GEMINI_REVIEW_KIT.md)); it had not seen this project.

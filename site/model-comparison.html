@@ -20,7 +20,7 @@
     <section class="wrap">
       <div class="section-head"><div class="eyebrow">At a glance</div><h2>Side by side</h2></div>
       <div class="card scroll-x"><table class="grid compare">
-        <tr><th></th><th>Claude Code</th><th>Muse: critique 1</th><th>Muse: critique 2</th><th>Muse: harness</th><th>Gemini</th></tr>
+        <tr><th></th><th>Claude Code</th><th>Muse: critique 1</th><th>Muse: critique 2</th><th>Muse: harness</th><th>Gemini (&ldquo;Auto&rdquo; model)</th></tr>
         <tr><th>Role</th><td>Built everything</td><td>Reviewed the brief</td><td>Reviewed the implementation</td><td>Wrote a tool to compare two builds</td><td>Independent build, then review + comparison</td></tr>
         <tr><th>Was given</th><td>My prompts</td><td>Only the original prompt</td><td>Plan, code, tests, docs (review bundle)</td><td>The review bundle</td><td>Only the original prompt (plan and code done); bundle next, for its critique</td></tr>
         <tr><th>Memory-free?</th><td>n/a</td><td><span class="badge fail">no</span> cited my other project</td><td><span class="badge fail">no</span> said so itself</td><td><span class="badge fail">no</span></td><td><span class="badge ok">intended</span></td></tr>
@@ -30,7 +30,7 @@
         <tr><th>Claims that did not hold up</th><td>16 mistakes caught (tests, the student, the reviewers)</td><td>&ldquo;solve_ivp is stiff&rdquo; (not with reaction invariants)</td><td>Its fixes (a) and (b) for the ringing default do not work</td><td>Missed a planted gain-formula bug (expected values used the same formula)</td><td>Controller bias ignores the set point; with dead time the controller skips the probe lag; stiff solvers not needed</td></tr>
         <tr><th>Verdict</th><td>&mdash;</td><td>&ldquo;Do not build from this brief as written&rdquo;</td><td>&ldquo;Approve, with one medium finding&rdquo;</td><td>&mdash; (a tool)</td><td class="muted">pending</td></tr>
       </table></div>
-      <p class="hint">Model names are as each tool reported them. Full documents and verifications below.</p>
+      <p class="hint">Model names are as each tool reported them. Gemini&rsquo;s selector was on &ldquo;Auto&rdquo;, so the exact Gemini model is unknown. Full documents and verifications below.</p>
     </section>
 
     <section class="wrap">

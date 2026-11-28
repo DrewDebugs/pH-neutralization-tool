@@ -1,6 +1,6 @@
 # AI log 6: Gemini's code (independent build, step 2)
 
-- **Tool / model:** Gemini _(model version to be added by the student)_
+- **Tool / model:** Gemini, model selector set to **"Auto"** (Gemini picks the model automatically; the specific model is not shown to the user)
 - **Date:** 2026-11-28
 - **Prompts:** _(to be added: the student will supply them; step 2 was `okay just do it all` plus
   the request for every file in full, per the kit)_
