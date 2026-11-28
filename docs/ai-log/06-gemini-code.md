@@ -2,8 +2,8 @@
 
 - **Tool / model:** Gemini, model selector set to **"Auto"** (Gemini picks the model automatically; the specific model is not shown to the user)
 - **Date:** 2026-11-28
-- **Prompts:** _(to be added: the student will supply them; step 2 was `okay just do it all` plus
-  the request for every file in full, per the kit)_
+- **Prompts:** `okay just do it all` plus the request for every file in full (per the kit); full
+  sequence in [`docs/review/gemini-transcript.md`](../review/gemini-transcript.md)
 - **Its output:** five Python modules and four test files, verbatim in
   [`docs/review/gemini-2-code.md`](../review/gemini-2-code.md). No website files were in the upload.
 - **Compared by Claude Code:** [`docs/review/gemini-2-code-comparison.md`](../review/gemini-2-code-comparison.md),

@@ -4,7 +4,7 @@
 - **Date:** 2026-11-28
 - **Given:** only the student's original prompt (step 1 of
   [`GEMINI_REVIEW_KIT.md`](../review/GEMINI_REVIEW_KIT.md)); it had not seen this project.
-- **Prompts and transcript:** _(to be added: the student will supply them)_
+- **Prompts and transcript:** [`docs/review/gemini-transcript.md`](../review/gemini-transcript.md): the brief, Gemini's four clarifying questions (verbatim), the answers, the plan
 - **Its output so far:** the plan, verbatim in [`docs/review/gemini-1-plan.md`](../review/gemini-1-plan.md).
   Its code (step 2) and its critique and comparison (step 3) are still to come.
 - **Compared by Claude Code:** [`docs/review/gemini-1-plan-comparison.md`](../review/gemini-1-plan-comparison.md)

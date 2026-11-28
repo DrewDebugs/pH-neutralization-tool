@@ -242,6 +242,7 @@ Prompts are verbatim. Several were screenshots or files only; those are describe
 | 32 | `Muse prompts:` [pasted Muse transcript] | Transcript saved verbatim; logs 02–04 completed; Muse's edition details recorded as unverified |
 | 33 | `and give me what I need to confirm` [file: Gemini's code] | Gemini's code run in isolation and compared (its tests 6/10; harness 24 pass / 4 fail / 25 N/A vs ours 53/53); one idea adopted as a test; log 06 |
 | 34 | `Gemini just says auto` | Gemini's model recorded as "Auto" (automatic selection; exact model unknown) |
+| 35 | [pasted Gemini's four clarifying questions] `ALL Gemini prompts and everything it responded` | Gemini transcript assembled (verbatim parts marked; kit prompts marked for confirmation) |
 
 ---
 
