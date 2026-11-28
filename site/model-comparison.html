@@ -4,26 +4,69 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Model Comparison · pH Neutralization Tool</title>
-  <meta name="description" content="Interactive design and simulation tool for wastewater pH neutralization: titration curves, process gain, staged tanks, PI control and Routh-Hurwitz stability.">
+  <meta name="description" content="How different AIs reviewed this pH neutralization tool, and how every claim was checked.">
   <!--#include head-->
 </head>
 <body>
   <!--#include header-->
   <main>
     <section class="page-head wrap">
-      <div class="eyebrow">AI models</div>
+      <div class="eyebrow">AI vs AI</div>
       <h1>Model Comparison</h1>
-      <p class="lead">Comparison of the AI models or tools used for this project.</p>
+      <p class="lead">One AI built the project; other AIs reviewed it. No review was accepted on trust: every number a
+        reviewer reported was re-run with the tested model, and every finding was marked confirmed, wrong, or not applicable.</p>
     </section>
-    <section class="wrap" style="margin-top:16px">
-      <div class="empty">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v18M16 3v18M3 8h5M16 16h5M3 16h5M16 8h5"/></svg></div>
-        <h2>Coming soon</h2>
-        <p>This page is a placeholder for the student to fill in. Suggested contents:</p>
-        <ul><li>Same prompt, different models: what each produced</li><li>Correctness against the test suite</li><li>Quality of explanations and citations (and any invented ones)</li></ul>
+
+    <section class="wrap">
+      <div class="section-head"><div class="eyebrow">At a glance</div><h2>Side by side</h2></div>
+      <div class="card scroll-x"><table class="grid compare">
+        <tr><th></th><th>Claude Code</th><th>Muse: critique 1</th><th>Muse: critique 2</th><th>Gemini</th></tr>
+        <tr><th>Role</th><td>Built everything</td><td>Reviewed the brief</td><td>Reviewed the implementation</td><td>Independent build, then review + comparison</td></tr>
+        <tr><th>Was given</th><td>My prompts</td><td>Only the original prompt</td><td>Plan, code, tests, docs (review bundle)</td><td>Original prompt first; bundle only after its own build</td></tr>
+        <tr><th>Memory-free?</th><td>n/a</td><td><span class="badge fail">no</span> cited my other project</td><td><span class="badge fail">no</span> said so itself</td><td><span class="badge ok">intended</span></td></tr>
+        <tr><th>Ran the code?</th><td>Yes: 77 tests in CI before every deploy</td><td>No code existed to run</td><td>Yes: reran 74 model tests</td><td class="muted">pending</td></tr>
+        <tr><th>Numbers checked</th><td>All hand calculations match the model to 4 decimals</td><td>6 of 7 correct; gain at equivalence 40&times; too low</td><td>All correct; retracted critique 1&rsquo;s error</td><td class="muted">pending</td></tr>
+        <tr><th>Findings that changed the project</th><td>&mdash;</td><td>2 (equal total volume across designs; probe-lag domain)</td><td>1 medium + 4 minor, fixes planned</td><td class="muted">pending</td></tr>
+        <tr><th>Claims that did not hold up</th><td>16 mistakes caught (tests, the student, the reviewers)</td><td>&ldquo;solve_ivp is stiff&rdquo; (not with reaction invariants)</td><td>Its fixes (a) and (b) for the ringing default do not work</td><td class="muted">pending</td></tr>
+        <tr><th>Verdict</th><td>&mdash;</td><td>&ldquo;Do not build from this brief as written&rdquo;</td><td>&ldquo;Approve, with one medium finding&rdquo;</td><td class="muted">pending</td></tr>
+      </table></div>
+      <p class="hint">Model names are as each tool reported them. Full documents and verifications below.</p>
+    </section>
+
+    <section class="wrap">
+      <div class="section-head"><div class="eyebrow">Review 1</div><h2>Muse critiques the brief</h2>
+        <p class="lead" style="font-size:1rem">Given only my original prompt, Muse treated it as a specification and checked its chemistry and control claims.
+          Most of its &ldquo;must-fixes&rdquo; were gaps in the prompt that the plan had already filled; two changed the project.</p></div>
+      <details class="group doc-group" data-doc="review/critique-1-verification.md" open><summary><span class="dot"></span>Verification: every point checked</summary><div class="body doc-slot"></div></details>
+      <details class="group doc-group" data-doc="review/critique-1-muse-of-brief.md"><summary><span class="dot"></span>Muse&rsquo;s critique (verbatim)</summary><div class="body doc-slot"></div></details>
+    </section>
+
+    <section class="wrap">
+      <div class="section-head"><div class="eyebrow">Review 2</div><h2>Muse critiques the implementation</h2>
+        <p class="lead" style="font-size:1rem">With the full code and tests, Muse reproduced every number and approved. Its medium finding was real,
+          but a 20-tuning check showed something stronger than it claimed: no PI tuning lets a single tank at pH 7 handle the default upset.</p></div>
+      <details class="group doc-group" data-doc="review/NEXT_STEPS_after_critique_2.md" open><summary><span class="dot"></span>Verification and next steps</summary><div class="body doc-slot"></div></details>
+      <details class="group doc-group" data-doc="review/critique-2-muse-of-implementation.md"><summary><span class="dot"></span>Muse&rsquo;s critique (verbatim)</summary><div class="body doc-slot"></div></details>
+    </section>
+
+    <section class="wrap">
+      <div class="section-head"><div class="eyebrow">Review 3</div><h2>Gemini: independent build and comparison</h2>
+        <p class="lead" style="font-size:1rem"><span class="badge fail">pending</span> Gemini builds its own version from the same prompt without seeing this one,
+          then reviews this one and fills a side-by-side table of fixed reference cases from both builds.</p></div>
+      <details class="group doc-group" data-doc="review/GEMINI_REVIEW_KIT.md"><summary><span class="dot"></span>Exactly what Gemini is given</summary><div class="body doc-slot"></div></details>
+    </section>
+
+    <section class="wrap">
+      <div class="section-head"><div class="eyebrow">Method</div><h2>How reviewer claims were checked</h2></div>
+      <div class="grid-3">
+        <div class="card"><h3>Re-run, don&rsquo;t re-read</h3><p class="muted">Every number a reviewer reported was recomputed with the same tested model the site runs.</p></div>
+        <div class="card"><h3>Classify every point</h3><p class="muted">Confirmed and fixed, already done, wrong, or not applicable, with the evidence for each.</p></div>
+        <div class="card"><h3>Fix with a test</h3><p class="muted">A confirmed finding is fixed together with a test that would have caught it.</p></div>
       </div>
     </section>
   </main>
   <!--#include footer-->
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="js/aidocs.js"></script>
 </body>
 </html>

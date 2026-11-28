@@ -2,7 +2,7 @@
 
 - **Tool:** Claude Code (Anthropic), cloud session, with access to this repository
 - **Model:** Opus 5.5 (Medium)
-- **Dates:** 2026-11-23 to 2026-11-28
+- **Dates:** 2026-11-23 to 2026-11-28 (continuing)
 - **Role of the AI:** wrote the plan, all code, tests and website; deployed to GitHub Pages
 - **Role of the student:** wrote the requirements, answered design questions, approved
   actions, verifies sources, and must explain every equation and line
@@ -214,6 +214,31 @@ prompts which I will provide to you to put in there
 **Outcome:** wrote `docs/HAND_CALCULATIONS.md` (items 24–27), ran the suite (74 passed),
 added "Known limitations" to the README (items 29–30), started this log.
 
+## Prompts 13–30: verifying sources and running outside reviews
+
+Prompts are verbatim. Several were screenshots or files only; those are described in brackets.
+
+| # | Prompt (verbatim) | Outcome |
+|---|---|---|
+| 13 | `none of those links really work` | AI admitted it had given unchecked search links; its network was blocked; asked to allow citation sites (student declined); gave search instructions instead |
+| 14 | [screenshots: Seborg table of contents (§11.4.2 Routh), p. 91 Padé Eq. 6-29, index "Ziegler-Nichols, 211, 215"] | Padé verified; Routh and Z–N located |
+| 15 | `Its the 4th edition` [screenshots: Seborg p. 215 PDF, §11.4.2 text] | 4th edition confirmed; Routh section supports the Padé+Routh method and the valve-lag reasoning |
+| 16 | [screenshot: Seborg §12.3, Ziegler and Nichols (1942), 1/4 decay ratio] | Z–N 1942 confirmed; "excessively oscillatory" supports the README warning |
+| 17 | [screenshot: Seborg Table 12.7, continuous cycling settings] | PI rule 0.45 Kcu, Pu/1.2 verified; cited in code and on the References page |
+| 18 | `Just give me the links` | Gave Google / Google Books / eCFR links |
+| 19 | [screenshots: Harris solutions manual ch. 9; 40 CFR 133.102(c) text] | CFR verified verbatim; Harris page had concepts but not the pKa value |
+| 20 | [screenshot: Harris answer 9-41, "pKa for acetic acid is 4.756"] | pKa verified; Ka = 1.75e-5 documented as its rounding |
+| 21 | [pasted text of T. K. Gustafsson's "pH Control" web page] | Gustafsson & Waller 1983 verified; added "real water is buffered" limitation |
+| 22 | [PDF: Sira-Ramírez & Pernía-Espinoza, IFAC 2001] | McAvoy 1972 verified; new test against the paper's cubic; found a typo in its Eq. 3 |
+| 23 | [Shinskey Google Books screenshot; Honeywell VPI valve datasheet PDF; Gustafsson URL; McMillan and Lipták Google Books links] | All recorded; valve datasheet values found (100:1, 1 %) |
+| 24 | [answered a multiple-choice question: "Use datasheet (Recommended)"] | Design helper defaults switched to the datasheet; 1- and 2-stage designs now fail, 3-stage passes |
+| 25 | `Give me what I need to give to the other AI` | Review kit: instructions, original prompt, review bundle, critique prompt |
+| 26 | [file: Muse's critique 1, plus its chat reply] | Verified point by point; 2 fixes (equal total volume, probe-lag domain) |
+| 27 | `I will like it critique and modify then build its own then Ill send everything back to you so you can improve/compare code` | Review kit rewritten for that order |
+| 28 | `make an md of what is next based on this critique from Muse` [file: Muse's critique 2] | Every claim re-checked; Muse's fixes (a) and (b) shown not to work; next-steps file |
+| 29 | `What do I give to an AI with no memory make me an exact md with what to give an AI with no memory and I will give it to Gemini` | Gemini review kit (independent build first, then critique and comparison) |
+| 30 | `make sure you are adding all these comparisons to the website` / `under the AI section` | AI Process and Model Comparison pages built from these logs |
+
 ---
 
 ## Mistakes the AI made, and how each was caught
@@ -232,3 +257,9 @@ Useful for the AI Process page: none of these reached the live site.
 | Animation timestamps could go negative (plant view crash; count-up showing "−64") | browser test console errors / reading the numbers |
 | Interpreted "Model Comparison" without asking what it meant | the student |
 | With acetic acid, every default staging design is infeasible | design-helper output; kept as a scenario and a stated limitation |
+| Gave the student search links it had not checked (its network was blocked) | the student ("none of those links really work") |
+| Guessed a PDF page number ("PDF page ~107") it had no evidence for | caught by the AI itself on re-reading, corrected in the next message |
+| Review bundle labeled with an old commit ID (generated before committing) | the AI on re-checking; the script now refuses uncommitted files |
+| Could not push a version tag (proxy reset) | git output; the commit ID is used instead |
+| Home-page caption said the single tank "limit-cycles" (it is lightly damped ringing, ζ = 0.04, settling after ~90 min) | Muse, critique 2 |
+| README advised "halve Kc"; that makes the single tank worse, and no PI tuning fixes it | Muse, critique 2 (checked with a 20-tuning grid) |

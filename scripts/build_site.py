@@ -48,6 +48,28 @@ def copy_model():
     return names
 
 
+# ------------------------------------------------------------ AI-section documents
+AI_DOC_SOURCES = ["docs/PLAN_v1.md", "docs/REFERENCE_CHECKLIST.md", "docs/HAND_CALCULATIONS.md", "docs/ai-log/*.md", "docs/review/*.md", "docs/review/archive/*.md"]
+AI_DOC_SKIP = {"02_REVIEW_BUNDLE.md"}      # 130 KB of code; it is in the repository
+
+
+def copy_ai_docs():
+    """Copy the AI logs, critiques and verifications to _site/ai-docs/ so the AI Process and
+    Model Comparison pages render them directly: the pages can never drift from the records."""
+    copied = []
+    for pattern in AI_DOC_SOURCES:
+        for src in sorted(ROOT.glob(pattern)):
+            if src.name in AI_DOC_SKIP:
+                continue
+            rel = src.relative_to(ROOT / "docs")
+            dest = OUT / "ai-docs" / rel
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(src, dest)
+            copied.append(str(rel))
+    (OUT / "ai-docs" / "manifest.json").write_text(json.dumps(copied, indent=1))
+    return copied
+
+
 # ------------------------------------------------------------ 3. showcase
 def sig(x, digits=2):
     """Round to significant figures and add thousands separators: 4987 -> '5,000'."""
@@ -137,8 +159,9 @@ def showcase():
 if __name__ == "__main__":
     build_pages()
     names = copy_model()
+    docs = copy_ai_docs()
     data = showcase()
     (OUT / "data").mkdir()
     (OUT / "data" / "showcase.json").write_text(json.dumps(data))
-    print("Built %s with %d Python files; facts: %s" % (
-        OUT, len(names), {k: v for k, v in data["facts"].items() if k != "kcu_bars"}))
+    print("Built %s with %d Python files, %d AI documents; facts: %s" % (
+        OUT, len(names), len(docs), {k: v for k, v in data["facts"].items() if k != "kcu_bars"}))

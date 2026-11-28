@@ -9,6 +9,7 @@
 //   <dir>/cdn/plotly/package      = plotly.js-dist-min@2.35.2
 //   <dir>/cdn/katex/package       = katex@0.16.11
 //   <dir>/cdn/hljs/package        = @highlightjs/cdn-assets@11.9.0
+//   <dir>/cdn/marked/package      = marked@12.0.2
 // Needs: npm install playwright (and npx playwright install chromium).
 const { chromium } = require('playwright');
 const { spawn } = require('child_process');
@@ -23,6 +24,7 @@ const MAP = [
   ['https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/', S + '/cdn/plotly/package/'],
   ['https://cdn.jsdelivr.net/npm/katex@0.16.11/', S + '/cdn/katex/package/'],
   ['https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/', S + '/cdn/hljs/package/'],
+  ['https://cdn.jsdelivr.net/npm/marked@12.0.2/', S + '/cdn/marked/package/'],
 ];
 const errors = [];
 async function wire(page) {
@@ -90,6 +92,20 @@ const statusIs = (re) => (s) => new RegExp(s).test(document.getElementById('stat
   console.log('home facts:', await home.evaluate(() => [...document.querySelectorAll('[data-fact]')].slice(0, 6).map((e) => e.dataset.fact + '=' + e.textContent).join(' ')));
   await home.waitForTimeout(1500);
   await home.screenshot({ path: OUT + '/index.png', fullPage: true });
+  // AI section: documents must render from docs/ (not placeholders)
+  await home.goto('http://localhost:8765/ai-process.html');
+  await home.waitForFunction(() => /Prompt 1/.test(document.querySelector('[data-doc-inline]').textContent), null, { timeout: 20000 });
+  console.log('ai-process: timeline steps', await home.locator('.tl-item').count(), '| log tables', await home.locator('.md-body table').count());
+  await home.screenshot({ path: OUT + '/ai-process.png', fullPage: true });
+  await home.goto('http://localhost:8765/model-comparison.html');
+  await home.waitForFunction(() => document.querySelectorAll('details[open] .md-body').length >= 2, null, { timeout: 20000 });
+  console.log('model-comparison: rendered docs', await home.locator('.md-body').count(), '| compare rows', await home.locator('table.compare tr').count());
+  await home.screenshot({ path: OUT + '/model-comparison.png', fullPage: true });
+  await home.goto('http://localhost:8765/doc.html?f=review/critique-2-muse-of-implementation.md');
+  await home.waitForFunction(() => /Verdict/.test(document.getElementById('doc-viewer').textContent), null, { timeout: 20000 });
+  await home.goto('http://localhost:8765/doc.html?f=../../etc/passwd');
+  await home.waitForFunction(() => /Unknown document/.test(document.getElementById('doc-viewer').textContent), null, { timeout: 20000 });
+  console.log('doc viewer: renders listed docs, refuses others');
   for (const f of ['ai-process.html', 'model-comparison.html', 'video.html', 'learned.html', 'references.html']) {
     const r = await home.goto('http://localhost:8765/' + f); if (!r.ok()) errors.push(f + ' ' + r.status());
   }

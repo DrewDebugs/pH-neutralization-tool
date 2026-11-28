@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI Process · pH Neutralization Tool</title>
-  <meta name="description" content="Interactive design and simulation tool for wastewater pH neutralization: titration curves, process gain, staged tanks, PI control and Routh-Hurwitz stability.">
+  <meta name="description" content="How this pH neutralization tool was built with AI, every prompt verbatim, and how the AI's output was checked.">
   <!--#include head-->
 </head>
 <body>
@@ -13,17 +13,75 @@
     <section class="page-head wrap">
       <div class="eyebrow">How it was built</div>
       <h1>AI Process</h1>
-      <p class="lead">How this project was built with AI, and how its output was checked.</p>
+      <p class="lead">An AI (Claude Code) wrote the plan, the model, the tests and this website from my prompts.
+        I made the decisions, verified the sources against the books, and had other AIs review the work.
+        Everything below comes straight from the project's logs, so it cannot drift from what actually happened.</p>
     </section>
-    <section class="wrap" style="margin-top:16px">
-      <div class="empty">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 17h6"/></svg></div>
-        <h2>Coming soon</h2>
-        <p>This page is a placeholder for the student to fill in. Suggested contents:</p>
-        <ul><li>The prompts and the plan (<code>docs/PLAN_v1.md</code>)</li><li>What the AI got wrong, and which test or hand calculation caught it</li><li>Decisions I made versus decisions the AI proposed</li><li>How I verified I can explain every equation</li></ul>
+
+    <section class="wrap">
+      <div class="section-head"><div class="eyebrow">Timeline</div><h2>From prompt to reviewed tool</h2></div>
+      <ol class="timeline">
+        <li class="tl-item">
+          <div class="tl-meta"><span class="tl-date">Nov 23</span><span class="tl-who">Claude Code</span></div>
+          <div class="card tl-card"><h3>1. The plan</h3><p>One detailed prompt (goal, audience, constraints, model scope, verification). The AI asked three clarifying questions, then wrote a plan with every equation, assumption, milestone and planned test.</p><a class="doc-link" href="doc.html?f=PLAN_v1.md">Read the plan</a></div>
+        </li>
+        <li class="tl-item">
+          <div class="tl-meta"><span class="tl-date">Nov 23</span><span class="tl-who">Claude Code</span></div>
+          <div class="card tl-card"><h3>2. Build, test, deploy</h3><p>&ldquo;okay just do it all&rdquo;: the AI built the model in plain Python, the tests (numpy/scipy only as independent cross-checks) and the website, then deployed it with GitHub Actions; the site is published only if every test passes.</p></div>
+        </li>
+        <li class="tl-item">
+          <div class="tl-meta"><span class="tl-date">Nov 23</span><span class="tl-who">Claude Code</span></div>
+          <div class="card tl-card"><h3>3. Design and graphics</h3><p>Two rounds of visual design: pH-indicator colors, the animated plant, the interactive beaker, illustrated explanations. Home-page numbers are computed from the model at build time.</p></div>
+        </li>
+        <li class="tl-item">
+          <div class="tl-meta"><span class="tl-date">Nov 28</span><span class="tl-who">Student + Claude Code</span></div>
+          <div class="card tl-card"><h3>4. Every source checked against the books</h3><p>I checked each citation myself (Seborg, Harris, eCFR, journal papers, a valve datasheet). The AI only recorded what I found. Along the way the model's charge balance exposed a typo in a published paper's equation, now a permanent test.</p><a class="doc-link" href="doc.html?f=REFERENCE_CHECKLIST.md">Reference checklist</a><a class="doc-link" href="doc.html?f=HAND_CALCULATIONS.md">Hand calculations</a></div>
+        </li>
+        <li class="tl-item">
+          <div class="tl-meta"><span class="tl-date">Nov 28</span><span class="tl-who">Muse</span></div>
+          <div class="card tl-card"><h3>5. Critique 1: of the brief</h3><p>Muse reviewed only my original prompt. Six of its seven numbers were right; one was 40&times; too low. Two of its points changed the project.</p><a class="doc-link" href="doc.html?f=review/critique-1-muse-of-brief.md">Critique</a><a class="doc-link" href="doc.html?f=review/critique-1-verification.md">Verification</a></div>
+        </li>
+        <li class="tl-item">
+          <div class="tl-meta"><span class="tl-date">Nov 28</span><span class="tl-who">Muse</span></div>
+          <div class="card tl-card"><h3>6. Critique 2: of the implementation</h3><p>Muse ran the model and tests itself and approved, with one medium finding: the default single tank at pH 7 rings for an hour. Checking it showed its first two fixes fail, and exposed two of Claude Code's own mistakes.</p><a class="doc-link" href="doc.html?f=review/critique-2-muse-of-implementation.md">Critique</a><a class="doc-link" href="doc.html?f=review/NEXT_STEPS_after_critique_2.md">Verification and next steps</a></div>
+        </li>
+        <li class="tl-item">
+          <div class="tl-meta"><span class="tl-date">Pending</span><span class="tl-who">Gemini</span></div>
+          <div class="card tl-card"><h3>7. Independent build and critique</h3><p>A reviewer with no memory of the project builds its own version from the same prompt, then critiques this one and compares the two on fixed reference cases.</p><a class="doc-link" href="doc.html?f=review/GEMINI_REVIEW_KIT.md">What Gemini is given</a></div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="wrap">
+      <div class="section-head"><div class="eyebrow">Who decided what</div><h2>My decisions vs. the AI's proposals</h2></div>
+      <div class="grid-2">
+        <div class="card"><h3>I decided</h3><ul class="plain">
+          <li>The scope, audience, constraints and every verification requirement (prompt 1)</li>
+          <li>Acidic influent only; Plotly.js; Padé for dead time (clarifying answers)</li>
+          <li>To accept the AI's three proposed design changes (plain-Python core, valve lag, one PI loop per stage)</li>
+          <li>Which sources count: I checked each one against the book, paper or regulation</li>
+          <li>Valve defaults from a real datasheet, even though that makes 2-stage designs fail</li>
+          <li>Not to widen the AI's network access; the review order; which AIs review it</li>
+          <li>The Home-page introduction, rewritten in my own words</li>
+        </ul></div>
+        <div class="card"><h3>The AI proposed or did</h3><ul class="plain">
+          <li>All equations, code, tests and website, with comments tied to plan equations</li>
+          <li>Adding a valve lag: without a third lag the P-only loop has no stability limit</li>
+          <li>Removing numpy from the model so every line is plain, explainable Python</li>
+          <li>Independent checks: hand calculations, scipy/numpy cross-checks, a browser test before every deploy</li>
+          <li>Verifying every reviewer claim by re-running it, rather than accepting or rejecting it on trust</li>
+        </ul></div>
       </div>
+    </section>
+
+    <section class="wrap">
+      <div class="section-head"><div class="eyebrow">The record</div><h2>Every prompt, verbatim, and every mistake caught</h2>
+        <p class="lead" style="font-size:1rem">The build log, exactly as kept in the repository (<code>docs/ai-log/</code>).</p></div>
+      <div class="card"><div data-doc-inline="ai-log/01-claude-build-session.md"></div></div>
     </section>
   </main>
   <!--#include footer-->
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="js/aidocs.js"></script>
 </body>
 </html>
