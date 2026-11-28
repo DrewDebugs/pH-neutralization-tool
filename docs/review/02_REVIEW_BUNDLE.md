@@ -1,6 +1,6 @@
 # Review bundle: pH neutralization design & control tool
 
-Version: git commit `c7c7dbf`.  
+Version: git commit `01e83bc`.  
 Live site: https://drewdebugs.github.io/pH-neutralization-tool/  
 Repository: https://github.com/DrewDebugs/pH-neutralization-tool
 
@@ -9,9 +9,9 @@ Contents, in order: README, the original plan, hand calculations, reference chec
 ## Test run output (`pytest -q -s`)
 
 ```text
-............................................................Routh Kcu=0.0006264  simulated=0.0006268  (0.06%); Pu=53.87 s, sim=53.87 s
+......................................................................Routh Kcu=0.0006264  simulated=0.0006268  (0.06%); Pu=53.87 s, sim=53.87 s
 ..Pade Kcu=0.0001898  simulated (true dead time)=0.0001863  (-1.82%); Pu=106.3, sim=107.5
-77 passed in 11.95s
+88 passed in 14.29s
 ```
 
 
@@ -48,7 +48,8 @@ src/phsim/         the model: pure Python, standard library only. The SAME files
   design.py        1/2/3-stage comparison: valve rangeability and resolution
   api.py           JSON bridge for the web page (the only place units are converted)
   theory_map.py    which function implements which equation (used by the Theory page)
-tests/             pytest: 74 tests; numpy/scipy are used only here, as independent cross-checks
+tests/             pytest; numpy/scipy are used only here, as independent cross-checks
+tools/compare/     reference-case harness (written by Muse, improved; runs in CI)
 site/              the website source
   *.html           one file per page (content only)
   _partials/       head.html, header.html (menu), footer.html: inserted into every page by the build
@@ -132,7 +133,7 @@ limit at set point 4, and the anti-windup test.
 
 | Item | Value |
 |---|---|
-| Tests | 74 passed, ~15–20 s |
+| Tests | all pass in CI on every push; the current count is shown on the Home page (computed at build time) |
 | Pyodide | 0.29.5 (set in `site/js/py-worker.js`), from `cdn.jsdelivr.net/npm/pyodide@…` (~12 MB, cached after the first visit) |
 | Python ready + first full run (headless Chromium) | ~4–5 s |
 | One full Run (titration + stability + 60 min simulation) | ~1 s, in a background thread (the page stays responsive) |
@@ -148,7 +149,12 @@ limit at set point 4, and the anti-windup test.
   required in the model, `chemistry.solve_pH` can be swapped for `scipy.optimize.brentq`.
 - **Time step is capped** at (fastest time constant)/10, e.g. 0.5 s with a 5 s valve lag.
 - **Ziegler–Nichols is aggressive.** Auto-tune uses Z–N from the Routh Kc,u; Z–N aims for
-  quarter-amplitude decay, so oscillatory responses are expected. Halve Kc and compare.
+  quarter-amplitude decay (Seborg §12.3: "excessively oscillatory"). For the default single
+  tank at pH 7 the linear loop is barely damped (ζ ≈ 0.04): it rings from pH 3.5 to 10.3 and
+  settles after ~90 min. Detuning does not rescue it: across 20 PI tunings (0.1–0.45 Kc,u,
+  τI 45–990 s) the outlet is outside pH 6–8 for 91–92 % of the hour (test
+  `test_no_PI_tuning_keeps_a_single_tank_in_spec`). One tank on the steep part of the curve,
+  with a 16.5-min residence time, cannot absorb a 20 % load step; staging can.
 - **Acetic acid in the design helper** is a scenario button, not the default: with the
   default intermediate set points (below the acetic pKa of 4.76) every design becomes
   infeasible, which is itself a design lesson (see the note on the Tool page).
@@ -209,7 +215,8 @@ Sources: see `docs/REFERENCE_CHECKLIST.md` for the verification status of each c
 
 Course: Process Dynamics & Controls (3rd-year ChE). AI-written code; the student must be able
 to explain every equation and every important line.
-Status: **implemented (all milestones M0–M8).** 71 pytest tests pass; site verified in headless
+Status: **implemented (all milestones M0–M8).** 71 pytest tests passed at the end of the build (the count has grown
+since; see the Home page or CI); site verified in headless
 Chromium. Deviations from this plan are listed in README.md ("Changes from the plan").
 
 ---
@@ -452,7 +459,9 @@ docs/PLAN_v1.md               this file
 docs/REFERENCE_CHECKLIST.md   each citation, status (verified / unverified), page number
 ```
 
-Budget: Python core ≈ 900 lines including comments; JS ≈ 350 lines. Every function ≤ ~30
+Budget: Python core ≈ 900 lines including comments; JS ≈ 350 lines. *(Actual at critique 2:
+1281 lines of Python in `src/phsim/`, including `api.py`, `theory_map.py` and `verify.py`; the
+estimate is kept here as part of the record.)* Every function ≤ ~30
 lines, with a docstring naming the equation it implements, e.g. `"""Implements (E3)."""`.
 
 **Theory page shows the exact code:** the browser calls Python's `inspect.getsource()` on the
@@ -873,7 +882,9 @@ DEFAULTS = {
         {"V": 10.0, "CR": 0.01, "FR_max": 0.72, "SP": 7.0, "Kc": 0.002, "tauI": 45.0},
     ],
     "instruments": {"tau_v": 5.0, "tau_m": 15.0, "theta": 0.0},
-    "sim": {"t_end": 60.0, "dt": 1.0, "anti_windup": True},
+    # 120 min: the default single tank at pH 7 rings (zeta ~ 0.04) and only settles
+    # after ~90 min, so a 60-min window would hide the settling (critique 2, finding 2.1).
+    "sim": {"t_end": 120.0, "dt": 1.0, "anti_windup": True},
     "disturbances": [{"t": 5.0, "F": None, "Ca": 0.012, "Cw": None},
                      {"t": 30.0, "F": 30.0, "Ca": None, "Cw": None}],
     "design": {
@@ -1002,7 +1013,7 @@ def stability(params_json):
         analysis.append({
             "SP": s.SP, "pH_reached": lin["pH"], "FR": to_h(FR),
             "Kp": lin["Kp"] / 3600.0, "tau": lin["tau"],
-            "K_flow": lin["K_flow"] / 3600.0, "K_Ca": lin["K_Ca"],
+            "K_flow": lin["K_flow"] / 3600.0, "K_Ca": lin["K_Ca"], "K_Cw": lin["K_Cw"],
             "Kcu": to_h(Kcu), "Pu": Pu, "Kc_zn": to_h(Kc_zn), "tauI_zn": tauI_zn,
             "char_poly": poly, "stable_now": is_stable(poly),
         })
@@ -1821,6 +1832,8 @@ def largest_allowed_dt(stages, instruments, F):
     Fastest of: valve lag, probe lag, and each tank residence time V/F.
     The tank ODEs are linear, so RK4 at this step is very accurate.
     """
+    # V/F (influent flow), not V/Q (influent + reagent): with ~1 % reagent the difference is
+    # ~1 %, and in practice the 5 s valve lag sets dt (0.5 s), far below V/(10F) (critique 2).
     candidates = [s.V / F for s in stages]
     for tau in (instruments.tau_v, instruments.tau_m):
         if tau > 0.0:
@@ -2476,6 +2489,22 @@ def test_default_designs_have_equal_total_volume():
     assert len(set(totals.values())) == 1, totals
     api_totals = {n: sum(s["V"] for s in st) for n, st in json.loads(api.defaults())["design"]["designs"].items()}
     assert len(set(api_totals.values())) == 1, api_totals
+
+
+def test_stability_reports_all_three_disturbance_gains():
+    """Plan eq. L2: dpH/dCw = -(alpha/beta) * Q_in/Q, shown in the Tool (critique 2, 2.5)."""
+    from phsim.chemistry import buffer_capacity, fraction_ionized
+    p = json.loads(api.defaults())
+    p["influent"]["Cw"] = 0.005
+    p["stages"][0]["SP"] = 5.0
+    stage = _strict_json(api.stability(json.dumps(p)))["stages"][0]
+    F = 36.0                                                  # m3/h
+    Q = F + stage["FR"]
+    from phsim.titration import influent_stream, mix_with_reagent
+    from phsim.constants import per_hour_to_per_second as si
+    out = mix_with_reagent(influent_stream(si(F), 0.01, 0.005), si(stage["FR"]), 1.0)
+    expected = -fraction_ionized(out.pH) / buffer_capacity(out.pH, out.w) * F / Q
+    assert stage["K_Cw"] == pytest.approx(expected, rel=1e-9)
 ```
 
 ---
@@ -2637,6 +2666,39 @@ def test_K5_dead_time_delays_measurement_exactly():
     n = round(10.0 / out["dt"])                 # dead time in steps (dt may be capped)
     assert pH[n] != pH[0]
     assert measured[n:] == pH[:-n]
+
+
+# ---- Critique 2, finding 2.1: the default single tank at pH 7 ---------------------
+def _default_sim(**stage_changes):
+    import json
+    from phsim import api
+    p = json.loads(api.defaults())
+    p["stages"][0].update(stage_changes)
+    return json.loads(api.simulation(json.dumps(p)))
+
+
+def test_default_simulation_rings_then_settles():
+    """The default view is deliberate: lightly damped ringing (not a limit cycle) that
+    has settled at pH 7 by the end of the default 120-min run."""
+    out = _default_sim()
+    t, pH = np.array(out["t"]), np.array(out["pH"][0])
+    assert t[-1] == pytest.approx(120.0)
+    assert 3.3 < pH.min() < 3.6 and 10.2 < pH.max() < 10.5
+    assert np.max(np.abs(pH[t > 110] - 7.0)) < 0.05
+
+
+@pytest.mark.parametrize("Kc_frac", [0.45, 0.3, 0.2, 0.1])
+@pytest.mark.parametrize("tauI", [45.0, 990.0])
+def test_no_PI_tuning_keeps_a_single_tank_in_spec(Kc_frac, tauI):
+    """Detuning is not the fix: for the default 20 % acid step, every tuning in the grid
+    leaves the single tank outside pH 6-8 for most of the first hour."""
+    from phsim import api
+    import json
+    Kcu = json.loads(api.stability("{}"))["stages"][0]["Kcu"]       # (m3/h)/pH
+    out = _default_sim(Kc=Kc_frac * Kcu, tauI=tauI)
+    t, pH = np.array(out["t"]), np.array(out["pH"][0])
+    first_hour = pH[t <= 60]
+    assert np.mean(np.abs(first_hour - 7.0) > 1.0) > 0.85
 ```
 
 ---
@@ -2773,12 +2835,12 @@ import re
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent / "site"
-PAGES = sorted(SITE.glob("*.html"))
+PAGES = sorted(p for p in SITE.glob("*.html") if p.name != "doc.html")   # doc.html: document viewer, not in the menu
 
 
 def test_every_page_uses_the_shared_partials():
     assert len(PAGES) == 8
-    for page in PAGES:
+    for page in PAGES + [SITE / "doc.html"]:
         html = page.read_text()
         for name in ("head", "header", "footer"):
             assert f"<!--#include {name}-->" in html, (page.name, name)
@@ -2796,6 +2858,17 @@ def test_pyodide_version_is_set_in_exactly_one_place():
     hard_coded = [p.name for p in files if re.search(r"pyodide@\d", p.read_text(errors="ignore"))]
     constant = [p.name for p in files if 'PYODIDE_VERSION = "' in p.read_text(errors="ignore")]
     assert hard_coded == [] and constant == ["py-worker.js"]
+
+
+def test_ai_pages_only_link_to_documents_that_exist():
+    """Every document the AI Process / Model Comparison pages show must exist in docs/."""
+    root = SITE.parent
+    for name in ("ai-process.html", "model-comparison.html"):
+        html = (SITE / name).read_text()
+        refs = set(re.findall(r'(?:doc\.html\?f=|data-doc(?:-inline)?=")([\w./-]+\.md)', html))
+        assert refs, name
+        for ref in refs:
+            assert (root / ref).exists(), (name, ref)
 ```
 
 ---
