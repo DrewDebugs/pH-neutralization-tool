@@ -41,9 +41,11 @@ DEFAULTS = {
         # It is an HVAC water valve: a real-world example, not a caustic-service design value.
         "valve_rangeability": 100.0, "valve_resolution_pct": 1.0,
         "designs": {
-            "1": [{"SP": 7.0, "band_low": 6.0, "band_high": 9.0, "CR": 1.0, "V": 10.0}],
-            "2": [{"SP": 4.0, "band_low": 3.5, "band_high": 4.5, "CR": 1.0, "V": 10.0},
-                  {"SP": 7.0, "band_low": 6.0, "band_high": 9.0, "CR": 0.01, "V": 10.0}],
+            # Same TOTAL volume (30 m^3) in every design, split equally, so the designs
+            # differ only in staging, not in total residence time.
+            "1": [{"SP": 7.0, "band_low": 6.0, "band_high": 9.0, "CR": 1.0, "V": 30.0}],
+            "2": [{"SP": 4.0, "band_low": 3.5, "band_high": 4.5, "CR": 1.0, "V": 15.0},
+                  {"SP": 7.0, "band_low": 6.0, "band_high": 9.0, "CR": 0.01, "V": 15.0}],
             "3": [{"SP": 3.0, "band_low": 2.8, "band_high": 3.2, "CR": 1.0, "V": 10.0},
                   {"SP": 4.5, "band_low": 4.0, "band_high": 5.0, "CR": 0.1, "V": 10.0},
                   {"SP": 7.0, "band_low": 6.0, "band_high": 9.0, "CR": 0.01, "V": 10.0}],

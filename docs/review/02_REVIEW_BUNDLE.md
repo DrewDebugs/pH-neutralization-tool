@@ -9,9 +9,9 @@ Contents, in order: README, the original plan, hand calculations, reference chec
 ## Test run output (`pytest -q -s`)
 
 ```text
-...........................................................Routh Kcu=0.0006264  simulated=0.0006268  (0.06%); Pu=53.87 s, sim=53.87 s
+............................................................Routh Kcu=0.0006264  simulated=0.0006268  (0.06%); Pu=53.87 s, sim=53.87 s
 ..Pade Kcu=0.0001898  simulated (true dead time)=0.0001863  (-1.82%); Pu=106.3, sim=107.5
-76 passed in 11.43s
+77 passed in 12.32s
 ```
 
 
@@ -160,6 +160,7 @@ Model assumptions (each is a deliberate simplification for a B.S.-level tool):
 - Perfectly mixed tanks (no mixing dead time); constant volume; additive volumes.
 - Instantaneous acid–base equilibrium; no CO<sub>2</sub> exchange, no precipitation.
 - Linear valve with a first-order lag; no characteristic curve, stiction or deadband.
+- The probe lag acts on the pH signal (logarithmic), not on [H⁺].
 - Dead time rounded to whole time steps; the controller is digital with a fixed sample time.
 
 Chemistry scope versus real plants:
@@ -883,9 +884,11 @@ DEFAULTS = {
         # It is an HVAC water valve: a real-world example, not a caustic-service design value.
         "valve_rangeability": 100.0, "valve_resolution_pct": 1.0,
         "designs": {
-            "1": [{"SP": 7.0, "band_low": 6.0, "band_high": 9.0, "CR": 1.0, "V": 10.0}],
-            "2": [{"SP": 4.0, "band_low": 3.5, "band_high": 4.5, "CR": 1.0, "V": 10.0},
-                  {"SP": 7.0, "band_low": 6.0, "band_high": 9.0, "CR": 0.01, "V": 10.0}],
+            # Same TOTAL volume (30 m^3) in every design, split equally, so the designs
+            # differ only in staging, not in total residence time.
+            "1": [{"SP": 7.0, "band_low": 6.0, "band_high": 9.0, "CR": 1.0, "V": 30.0}],
+            "2": [{"SP": 4.0, "band_low": 3.5, "band_high": 4.5, "CR": 1.0, "V": 15.0},
+                  {"SP": 7.0, "band_low": 6.0, "band_high": 9.0, "CR": 0.01, "V": 15.0}],
             "3": [{"SP": 3.0, "band_low": 2.8, "band_high": 3.2, "CR": 1.0, "V": 10.0},
                   {"SP": 4.5, "band_low": 4.0, "band_high": 5.0, "CR": 0.1, "V": 10.0},
                   {"SP": 7.0, "band_low": 6.0, "band_high": 9.0, "CR": 0.01, "V": 10.0}],
@@ -1412,13 +1415,15 @@ def default_designs():
     they were picked so each upstream stage removes most of the acid while
     sitting on a less steep part of the titration curve. Change them in
     the Tool and watch the verdicts.
+
+    Every design has the same TOTAL volume (30 m^3), split equally between its
+    stages, so the comparison is about staging, not about total residence time.
     """
-    final = StageDesign(SP=7.0, band_low=6.0, band_high=9.0, CR=0.01, V=10.0)
     return {
-        1: [StageDesign(7.0, 6.0, 9.0, 1.0, 10.0)],
-        2: [StageDesign(4.0, 3.5, 4.5, 1.0, 10.0), final],
+        1: [StageDesign(7.0, 6.0, 9.0, 1.0, 30.0)],
+        2: [StageDesign(4.0, 3.5, 4.5, 1.0, 15.0), StageDesign(7.0, 6.0, 9.0, 0.01, 15.0)],
         3: [StageDesign(3.0, 2.8, 3.2, 1.0, 10.0),
-            StageDesign(4.5, 4.0, 5.0, 0.1, 10.0), final],
+            StageDesign(4.5, 4.0, 5.0, 0.1, 10.0), StageDesign(7.0, 6.0, 9.0, 0.01, 10.0)],
     }
 ```
 
@@ -2462,6 +2467,15 @@ def test_default_design_verdicts_with_datasheet_valve():
     assert [result[n]["feasible"] for n in ("1", "2", "3")] == [False, False, True]
     stage1_of_2 = result["2"]["stages"][0]
     assert stage1_of_2["rangeability_ok"] and not stage1_of_2["resolution_ok"]
+
+
+def test_default_designs_have_equal_total_volume():
+    """Designs must differ only in staging, not in total residence time
+    (finding from the outside-AI critique)."""
+    totals = {n: sum(s.V for s in stages) for n, stages in default_designs().items()}
+    assert len(set(totals.values())) == 1, totals
+    api_totals = {n: sum(s["V"] for s in st) for n, st in json.loads(api.defaults())["design"]["designs"].items()}
+    assert len(set(api_totals.values())) == 1, api_totals
 ```
 
 ---

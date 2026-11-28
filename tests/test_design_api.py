@@ -97,3 +97,12 @@ def test_default_design_verdicts_with_datasheet_valve():
     assert [result[n]["feasible"] for n in ("1", "2", "3")] == [False, False, True]
     stage1_of_2 = result["2"]["stages"][0]
     assert stage1_of_2["rangeability_ok"] and not stage1_of_2["resolution_ok"]
+
+
+def test_default_designs_have_equal_total_volume():
+    """Designs must differ only in staging, not in total residence time
+    (finding from the outside-AI critique)."""
+    totals = {n: sum(s.V for s in stages) for n, stages in default_designs().items()}
+    assert len(set(totals.values())) == 1, totals
+    api_totals = {n: sum(s["V"] for s in st) for n, st in json.loads(api.defaults())["design"]["designs"].items()}
+    assert len(set(api_totals.values())) == 1, api_totals

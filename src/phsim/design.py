@@ -100,11 +100,13 @@ def default_designs():
     they were picked so each upstream stage removes most of the acid while
     sitting on a less steep part of the titration curve. Change them in
     the Tool and watch the verdicts.
+
+    Every design has the same TOTAL volume (30 m^3), split equally between its
+    stages, so the comparison is about staging, not about total residence time.
     """
-    final = StageDesign(SP=7.0, band_low=6.0, band_high=9.0, CR=0.01, V=10.0)
     return {
-        1: [StageDesign(7.0, 6.0, 9.0, 1.0, 10.0)],
-        2: [StageDesign(4.0, 3.5, 4.5, 1.0, 10.0), final],
+        1: [StageDesign(7.0, 6.0, 9.0, 1.0, 30.0)],
+        2: [StageDesign(4.0, 3.5, 4.5, 1.0, 15.0), StageDesign(7.0, 6.0, 9.0, 0.01, 15.0)],
         3: [StageDesign(3.0, 2.8, 3.2, 1.0, 10.0),
-            StageDesign(4.5, 4.0, 5.0, 0.1, 10.0), final],
+            StageDesign(4.5, 4.0, 5.0, 0.1, 10.0), StageDesign(7.0, 6.0, 9.0, 0.01, 10.0)],
     }

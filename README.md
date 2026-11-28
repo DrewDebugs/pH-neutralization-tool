@@ -138,6 +138,7 @@ Model assumptions (each is a deliberate simplification for a B.S.-level tool):
 - Perfectly mixed tanks (no mixing dead time); constant volume; additive volumes.
 - Instantaneous acid–base equilibrium; no CO<sub>2</sub> exchange, no precipitation.
 - Linear valve with a first-order lag; no characteristic curve, stiction or deadband.
+- The probe lag acts on the pH signal (logarithmic), not on [H⁺].
 - Dead time rounded to whole time steps; the controller is digital with a fixed sample time.
 
 Chemistry scope versus real plants:
