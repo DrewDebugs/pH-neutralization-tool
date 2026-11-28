@@ -13,8 +13,10 @@ Google Books, publisher site), write the edition and page, and change the status
 | 5 | McMillan, *pH Measurement and Control*, ISA (2nd ed. 1994) | Background; possible rules of thumb | References page only | Exists (confident). Check for later editions: ☐ |
 | 6 | Liptak (ed.), *Instrument Engineers' Handbook*, Vol. 2, CRC Press | pH-control chapter | References page only | Seborg 4th ed. cites "Lipták, 2006" (Table 12.4). Full entry from Seborg's reference list ☐; pH chapter ☐ |
 | 7 | 40 CFR 133.102(c) | Default final band pH 6.0–9.0 (POTW secondary treatment) | Design helper defaults | **Verified** (eCFR text): "The effluent values for pH shall be maintained within the limits of 6.0 to 9.0 unless the publicly owned treatment works demonstrates that…" [49 FR 37006, Sept. 20, 1984; 49 FR 40405, Oct. 16, 1984]. Applies to POTWs and allows exceptions; industrial discharges follow their permit. |
-| 8 | Gustafsson & Waller, *Chem. Eng. Sci.* 38 (1983) 389–398 | Origin of the reaction-invariant model | References page only | **Unverified** — check or drop |
+| 8 | Gustafsson & Waller, "Dynamic modeling and reaction invariant control of pH," *Chem. Eng. Sci.* 38 (1983) 389–398 | Origin of the reaction-invariant pH model | References page; `plant.py` approach | **Verified** via the reference list of T. K. Gustafsson, "pH Control" (web page, March 23, 1999; URL ☐), which lists exactly these details. |
 | 9 | McAvoy, Hsu & Lowenthal, *Ind. Eng. Chem. Process Des. Dev.* 11 (1972) 68–70 | Early pH CSTR dynamics | References page only | **Unverified** — check or drop |
+| 10 | Asbjørnsen, O. A., "Reaction invariants in the control of continuous chemical reactors," *Chem. Eng. Sci.* 27 (1972) 709–717 | Origin of the reaction-invariant concept | References page | Listed (ref. [1]) on the same Gustafsson page; not opened directly |
+| 11 | Gustafsson, T. K., "pH Control," web page, March 23, 1999 | Known limitation: real process water is buffered (e.g. carbonate), so unbuffered strong acid is a worst case; dead times and precision demand are the main practical problems | README "Known limitations", References page | Text supplied by the student; URL ☐ |
 
 ## Rules of thumb NOT used (and not to be stated as fact unless found with a page number)
 

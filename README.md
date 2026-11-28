@@ -140,6 +140,14 @@ Model assumptions (each is a deliberate simplification for a B.S.-level tool):
 - Linear valve with a first-order lag; no characteristic curve, stiction or deadband.
 - Dead time rounded to whole time steps; the controller is digital with a fixed sample time.
 
+Chemistry scope versus real plants:
+- The default case is unbuffered HCl, the most nonlinear case possible. Real process water
+  is buffered (dissolved carbonate even in water exposed to air), which greatly reduces the
+  nonlinearity; Gustafsson ("pH Control", 1999) argues that in practice the main problems are
+  the tight performance demand and dead times, not the nonlinearity itself. The tool shows
+  buffering only with acetic acid; carbonate chemistry is beyond scope. The "trickle" and
+  dead-time scenarios illustrate the performance-demand and dead-time points.
+
 Analysis limits:
 - Routh–Hurwitz is applied to the linearized loop at one operating point; far from it the
   nonlinear loop can behave differently (that is the point of the tool, but it is a limit).
