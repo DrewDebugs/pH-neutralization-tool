@@ -13,14 +13,50 @@
     <section class="page-head wrap">
       <div class="eyebrow">Reflection</div>
       <h1>What I Learned</h1>
-      <p class="lead">Reflection on the chemical engineering, the control theory and working with AI.</p>
+      <p class="lead">About pH control, and about building and checking an engineering tool with AI.</p>
     </section>
-    <section class="wrap" style="margin-top:16px">
-      <div class="empty">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg></div>
-        <h2>Coming soon</h2>
-        <p>This page is a placeholder for the student to fill in. Suggested contents:</p>
-        <ul><li>Why the titration slope sets the controller's stable range</li><li>What surprised me in the simulations</li><li>What AI is good and bad at for engineering work</li></ul>
+    <section class="wrap learned">
+      <div class="card learned-card" style="--c:#2387cf">
+        <div class="eyebrow">Using AI</div><h2>AI is fast, but it has to be checked</h2>
+        <ul class="plain">
+          <li>A detailed first prompt mattered most: stating the scope, the audience level, the constraints and the exact tests I wanted made the plan and the code match what I needed.</li>
+          <li>AI makes confident mistakes. In this project it gave me search links it had not checked, guessed a page number, wrote a caption calling the ringing tank a &ldquo;limit cycle&rdquo;, and advised &ldquo;halve Kc&rdquo;, which made things worse. Tests, my own checks and other AIs caught every one.</li>
+          <li>Automated tests and hand calculations are what make AI-written code trustworthy: the model was checked against hand calculations, scipy and numpy, and a published equation.</li>
+          <li>Citations have to be checked in the actual books. The AI marked the sources it was unsure of, but I verified each one against Seborg, Harris, the eCFR and the papers myself.</li>
+          <li>The tested model even exposed a typo in a published paper&rsquo;s equation, which taught me to check the literature, not just the code.</li>
+          <li>Being able to explain the work is my job, not the AI&rsquo;s: I worked through the hand calculations so I can derive every key result myself.</li>
+        </ul>
+      </div>
+      <div class="card learned-card" style="--c:#3fb34f">
+        <div class="eyebrow">GitHub</div><h2>Version control, automation, hosting</h2>
+        <ul class="plain">
+          <li>Every change is a commit with a message, so I can see exactly what changed, when, and why.</li>
+          <li>Commit IDs let me tell reviewers exactly which version they were critiquing.</li>
+          <li>GitHub Actions runs every test, the comparison harness and a real-browser check before each deploy, so a broken version never goes live.</li>
+          <li>GitHub Pages hosts the site for free, with no server: the Python model runs in the browser.</li>
+          <li>I could edit files directly on GitHub (the home-page introduction, the AI log), and my edits were merged with the AI&rsquo;s work without losing anything.</li>
+        </ul>
+      </div>
+      <div class="card learned-card" style="--c:#6a3a9f">
+        <div class="eyebrow">Comparing AI models</div><h2>Reviews are only as good as their checking</h2>
+        <ul class="plain">
+          <li>Given the same brief, Claude Code and Gemini asked the same three clarifying questions before planning.</li>
+          <li>No review could be accepted on trust: Muse got 6 of 7 numbers right in its first critique, and its two suggested fixes for the ringing tank did not work when tested.</li>
+          <li>Gemini&rsquo;s formulas for Routh&ndash;Hurwitz and the process gain were exactly right, but its reagent-flow solver was wrong whenever acetic acid was present, and its stated test result (&ldquo;10 passed&rdquo;) was wrong: 4 of its 10 tests failed when run.</li>
+          <li>Memory matters: Muse remembered my other project, so it was not an independent reviewer. A fair comparison needs a fresh session, and the other AI should build before it sees my code.</li>
+          <li>Gemini&rsquo;s &ldquo;Auto&rdquo; model setting meant I could not say which model actually did the work, which makes a comparison harder to repeat.</li>
+          <li>A comparison tool must itself be tested: planting deliberate bugs showed that Muse&rsquo;s harness missed a wrong gain formula until it was improved.</li>
+          <li>Each AI caught something the others missed: Muse found the ringing default, Gemini found a scale problem in the Routh array, and the test suite caught Gemini&rsquo;s solver bug.</li>
+        </ul>
+      </div>
+      <div class="card learned-card" style="--c:#ef5a2a">
+        <div class="eyebrow">The engineering</div><h2>Why pH control is hard, and what helps</h2>
+        <ul class="plain">
+          <li>The process gain d(pH)/d(reagent) rises about 5,000&times; from pH 3 to pH 7 while the reagent flow changes by only 10 %.</li>
+          <li>The stable controller gain from Routh&ndash;Hurwitz shrinks by the same factor, because K<sub>c,u</sub> = (lags)/(K<sub>p</sub>), while the oscillation period depends only on the lags.</li>
+          <li>A tank and a probe alone are never unstable under P-only control; a third lag or dead time is what creates the limit.</li>
+          <li>No PI tuning lets one tank at pH 7 handle a 20 % load step. Staging does, and a real valve&rsquo;s 1 % resolution decides how many stages are needed.</li>
+        </ul>
       </div>
     </section>
   </main>

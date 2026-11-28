@@ -653,3 +653,11 @@ table.compare td, table.compare th { vertical-align: top; }
 .md-body pre code { background: none; padding: 0; font-size: 12.5px; }
 .md-body blockquote { margin: 12px 0; padding: 4px 14px; border-left: 4px solid var(--accent); color: var(--text-2); }
 .md-body hr { border: 0; border-top: 1px solid var(--border); margin: 22px 0; }
+
+/* What I Learned */
+.learned { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 860px) { .learned { grid-template-columns: 1fr; } }
+.learned-card { border-top: 4px solid var(--c); }
+.learned-card h2 { margin: 0 0 8px; font-size: 1.2rem; }
+.learned-card .eyebrow { color: var(--c); }
+.learned-card li { margin: 8px 0; }
