@@ -244,6 +244,8 @@ Prompts are verbatim. Several were screenshots or files only; those are describe
 | 34 | `Gemini just says auto` | Gemini's model recorded as "Auto" (automatic selection; exact model unknown) |
 | 35 | [pasted Gemini's four clarifying questions] `ALL Gemini prompts and everything it responded` | Gemini transcript assembled (verbatim parts marked; kit prompts marked for confirmation) |
 | 36 | [files: Gemini's run commands, expected test output, two test files, the code again; Gemini's critique of this project] `I told it something like use its judgement for the 4 question because I wanted to see what it would come up with. All the files in the Gemini chat.` [then the review bundle Gemini used] | Files saved; claimed test output checked (wrong: 4 fail); critique verified; Routh epsilon fixed with a test; log 07 |
+| 37 | `Send links to confirm editions` | Links to the two Google Books pages and an ISBN search |
+| 38 | [screenshots: McMillan copyright page and Google Books; Lipták copyright page and two Google Books listings] | McMillan & Cameron (ISA, © 2005) and Lipták Vol. 2 (CRC, © 2005) verified; edition numbers left out because the pages do not show them |
 
 ---
 
