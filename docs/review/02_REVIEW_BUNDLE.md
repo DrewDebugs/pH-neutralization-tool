@@ -1,6 +1,6 @@
 # Review bundle: pH neutralization design & control tool
 
-Version: git commit `78c97da`.  
+Version: git commit `f782630`.  
 Live site: https://drewdebugs.github.io/pH-neutralization-tool/  
 Repository: https://github.com/DrewDebugs/pH-neutralization-tool
 
@@ -11,7 +11,7 @@ Contents, in order: README, the original plan, hand calculations, reference chec
 ```text
 ......................................................................Routh Kcu=0.0006264  simulated=0.0006268  (0.06%); Pu=53.87 s, sim=53.87 s
 ..Pade Kcu=0.0001898  simulated (true dead time)=0.0001863  (-1.82%); Pu=106.3, sim=107.5
-103 passed in 14.56s
+108 passed in 13.86s
 ```
 
 
@@ -180,6 +180,10 @@ Chemistry scope versus real plants:
 Analysis limits:
 - Routh–Hurwitz is applied to the linearized loop at one operating point; far from it the
   nonlinear loop can behave differently (that is the point of the tool, but it is a limit).
+- Each stage's loop is linearized on its own. For the linear model this is exact (stage k never
+  affects stages upstream, so the poles are the union of each loop's poles), but nonlinear
+  stage-to-stage excursions and valve saturation across stages show up only in simulation
+  (point raised in Gemini's review).
 - Dead time enters Routh only through a 1st-order Padé approximation (1.8 % error in test L7).
 - Ziegler–Nichols tuning is aggressive (aims for quarter-amplitude decay); oscillatory
   responses are expected.
@@ -1544,7 +1548,7 @@ def characteristic_polynomial(Kc, Kp, tau, tau_v, tau_m, theta=0.0, tauI=math.in
 
 
 # ----------------------------------------------------------- Routh-Hurwitz
-def routh_array(coeffs, eps=1e-12):
+def routh_array(coeffs, eps=None):
     """Build the Routh array (one list per row, rows s^n down to s^0).
 
     Row 1: a_n, a_(n-2), ...   Row 2: a_(n-1), a_(n-3), ...
@@ -1552,7 +1556,12 @@ def routh_array(coeffs, eps=1e-12):
     r2 = one row up) -- the textbook rule:
         new[j] = (r2[0]*r1[j+1] - r1[0]*r2[j+1]) / r2[0]
     A zero in the first column is replaced by a tiny eps (standard trick).
+    eps is RELATIVE to the size of the coefficients (1e-12 x the largest one): a fixed
+    absolute value can be larger than the coefficients themselves and flip the verdict
+    (found by Gemini's review: x1e-15 scaling turned an unstable case "stable").
     """
+    if eps is None:
+        eps = 1e-12 * max(abs(c) for c in coeffs)
     n = len(coeffs) - 1
     width = n // 2 + 1
     row1 = [float(c) for c in coeffs[0::2]] + [0.0] * width
@@ -2822,6 +2831,19 @@ def test_ziegler_nichols_pi_is_stable_in_linear_model():
     Kc, tauI = ziegler_nichols_pi(Kcu, Pu)
     assert is_stable(characteristic_polynomial(Kc, Kp, tau, tau_v, tau_m, 0.0, tauI))
     assert not is_stable(characteristic_polynomial(1.5 * Kcu, Kp, tau, tau_v, tau_m, 0.0, tauI))
+
+
+@pytest.mark.parametrize("scale", [1.0, 1e-15, 1e-9, 1e9, 1e15])
+def test_routh_epsilon_case_is_scale_independent(scale):
+    """Textbook epsilon case: s^4 + s^3 + 2s^2 + 2s + 3 has a zero in the first column and two
+    right-half-plane roots. Multiplying every coefficient by a constant does not move the roots,
+    so the verdict must not change (with a fixed eps = 1e-12 it did at scale 1e-15; found by
+    Gemini's review)."""
+    coeffs = [scale * c for c in (1.0, 1.0, 2.0, 2.0, 3.0)]
+    assert max(np.roots(coeffs).real) > 0
+    assert not is_stable(coeffs)
+    stable = [scale * c for c in (1.0, 2.0, 3.0, 1.0)]          # a2 a1 > a3 a0: stable cubic
+    assert is_stable(stable)
 ```
 
 ---
