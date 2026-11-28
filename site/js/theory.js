@@ -21,6 +21,10 @@ async function showTheory() {
     card.innerHTML = `
       <h3><span class="tag">${e.id}</span>${e.title}</h3>
       <div class="math"></div>
+      <div class="explain">
+        <p><span class="explain-label">What it says</span>${e.plain}</p>
+        <p><span class="explain-label">Why it matters</span>${e.why}</p>
+      </div>
       <p class="src">phsim.${e.function}</p>
       <pre class="code"><code class="language-python">${escapeHtml(e.code)}</code></pre>`;
     katex.render(e.latex, card.querySelector(".math"), { displayMode: true, throwOnError: false });

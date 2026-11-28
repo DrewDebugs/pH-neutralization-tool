@@ -661,3 +661,9 @@ table.compare td, table.compare th { vertical-align: top; }
 .learned-card h2 { margin: 0 0 8px; font-size: 1.2rem; }
 .learned-card .eyebrow { color: var(--c); }
 .learned-card li { margin: 8px 0; }
+
+/* Theory page: plain-language explanations */
+.explain { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 14px; }
+@media (max-width: 760px) { .explain { grid-template-columns: 1fr; } }
+.explain p { margin: 0; padding: 12px 14px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); font-size: 14.5px; color: var(--text-2); }
+.explain-label { display: block; font: 700 11.5px var(--font); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }

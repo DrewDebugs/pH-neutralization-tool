@@ -122,3 +122,9 @@ def test_stability_reports_all_three_disturbance_gains():
     out = mix_with_reagent(influent_stream(si(F), 0.01, 0.005), si(stage["FR"]), 1.0)
     expected = -fraction_ionized(out.pH) / buffer_capacity(out.pH, out.w) * F / Q
     assert stage["K_Cw"] == pytest.approx(expected, rel=1e-9)
+
+
+def test_every_theory_entry_has_a_plain_explanation():
+    """Each equation on the Theory page says what it means and why it matters."""
+    for e in _strict_json(api.theory()):
+        assert len(e["plain"]) > 80 and len(e["why"]) > 80, e["title"]
