@@ -247,6 +247,7 @@ Prompts are verbatim. Several were screenshots or files only; those are describe
 | 37 | `Send links to confirm editions` | Links to the two Google Books pages and an ISBN search |
 | 38 | [screenshots: McMillan copyright page and Google Books; Lipták copyright page and two Google Books listings] | McMillan & Cameron (ISA, © 2005) and Lipták Vol. 2 (CRC, © 2005) verified; edition numbers left out because the pages do not show them |
 | 39 | `okay give me the links to though two and also what I learned just put some bullet points about using AI and github and model comparison stuff` | Links for the Harris edition, Seborg pages and Z–N entry; What I Learned page drafted from the project record (for the student to edit) |
+| 40 | [screenshot: Harris on Google Books; PDF: Seborg pp. 188–203] | Routh §11.4.2 on p. 190; Harris 2010, ISBN 978-1-4292-3989-9; remaining checklist items closed (Z–N full entry marked not required) |
 
 ---
 
