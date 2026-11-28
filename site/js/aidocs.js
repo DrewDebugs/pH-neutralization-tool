@@ -4,6 +4,8 @@
 // documents are another AI's output.
 
 const AIDOCS_BASE = "ai-docs/";
+const BUILD = (document.querySelector('meta[name="build"]') || {}).content || "";
+const fresh = (url) => url + (BUILD ? "?v=" + BUILD : "");
 
 function escapeHtml(text) {
   return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -22,7 +24,7 @@ function resolveDocPath(from, href) {
 
 async function renderDoc(path, target) {
   target.innerHTML = '<p class="muted">Loading…</p>';
-  const res = await fetch(AIDOCS_BASE + path);
+  const res = await fetch(fresh(AIDOCS_BASE + path));
   if (!res.ok) { target.innerHTML = `<p class="fail">Could not load ${escapeHtml(path)}</p>`; return; }
   target.innerHTML = marked.parse(await res.text());
   target.classList.add("md-body");
@@ -55,7 +57,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const viewer = document.getElementById("doc-viewer");
   if (viewer) {
     const f = new URLSearchParams(location.search).get("f") || "";
-    const list = await (await fetch(AIDOCS_BASE + "manifest.json")).json();
+    const list = await (await fetch(fresh(AIDOCS_BASE + "manifest.json"))).json();
     if (!list.includes(f)) { viewer.innerHTML = '<p class="fail">Unknown document.</p>'; return; }
     document.getElementById("doc-path").textContent = f;
     document.title = f.split("/").pop() + " · pH Neutralization Tool";

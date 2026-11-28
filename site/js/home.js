@@ -1,6 +1,8 @@
 // Home page graphics. All numbers come from data/showcase.json, which
 // scripts/build_site.py computes with the Python model (api.py) at build time.
 
+const BUILD = (document.querySelector('meta[name="build"]') || {}).content || "";
+const fresh = (url) => url + (BUILD ? "?v=" + BUILD : "");
 const $id = (id) => document.getElementById(id);
 
 function sci(x) {
@@ -138,7 +140,7 @@ function countUp() {
 }
 
 (async () => {
-  const data = await (await fetch("data/showcase.json")).json();
+  const data = await (await fetch(fresh("data/showcase.json"))).json();
   fillFacts(data.facts);
   drawKcuBars(data.facts.kcu_bars);
   countUp();

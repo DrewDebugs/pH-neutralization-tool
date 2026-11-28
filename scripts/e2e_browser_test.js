@@ -80,6 +80,9 @@ const statusIs = (re) => (s) => new RegExp(s).test(document.getElementById('stat
       await p.waitForFunction(() => document.querySelectorAll('.eq-card').length > 0, null, { timeout: 120000 });
       console.log('theory cards:', await p.locator('.eq-card').count(), 'katex:', await p.locator('.katex').count(),
                   'highlighted:', await p.locator('code.hljs').count());
+      const explained = await p.locator('.eq-card .explain').count();
+      console.log('theory explanations:', explained);
+      if (explained !== await p.locator('.eq-card').count()) errors.push('a Theory card is missing its explanation');
     }
     await p.waitForTimeout(400);
     if (f === 'theory.html') await p.locator('.eq-card').nth(2).scrollIntoViewIfNeeded(); await p.screenshot({ path: OUT + '/' + f.replace('.html', '') + '-dark.png' });

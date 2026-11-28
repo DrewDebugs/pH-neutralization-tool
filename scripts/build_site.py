@@ -11,6 +11,7 @@
 Usage:  python scripts/build_site.py
         python -m http.server -d _site 8000     # then open http://localhost:8000
 """
+import hashlib
 import json
 import math
 import re
@@ -22,6 +23,32 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE, MODEL, OUT = ROOT / "site", ROOT / "src" / "phsim", ROOT / "_site"
 sys.path.insert(0, str(ROOT / "src"))
+
+
+# ------------------------------------------------------------ version stamp
+def build_version():
+    """A short hash of everything the site serves. Every URL the site loads gets ?v=<this>,
+    so browsers fetch new files as soon as anything changes (GitHub Pages otherwise lets
+    them reuse cached copies for up to 10 minutes)."""
+    h = hashlib.sha1()
+    for folder in (SITE, MODEL, ROOT / "docs"):
+        for f in sorted(folder.rglob("*")):
+            if f.is_file() and "__pycache__" not in f.parts:
+                h.update(f.read_bytes())
+    return h.hexdigest()[:10]
+
+
+def stamp_version(version):
+    """Add ?v=<version> to local scripts and stylesheets, and tell the scripts the version."""
+    for page in OUT.glob("*.html"):
+        html = page.read_text()
+        html = re.sub(r'(src="js/[\w.-]+\.js)"', rf'\1?v={version}"', html)
+        html = re.sub(r'(href="css/[\w.-]+\.css)"', rf'\1?v={version}"', html)
+        html = html.replace("<head>", f'<head>\n  <meta name="build" content="{version}">', 1)
+        page.write_text(html)
+    py = OUT / "js" / "py.js"
+    py.write_text(py.read_text().replace('new Worker("js/py-worker.js")',
+                                         f'new Worker("js/py-worker.js?v={version}")'))
 
 
 # ------------------------------------------------------------ 1. pages
@@ -160,10 +187,12 @@ def showcase():
 
 if __name__ == "__main__":
     build_pages()
+    version = build_version()
+    stamp_version(version)
     names = copy_model()
     docs = copy_ai_docs()
     data = showcase()
     (OUT / "data").mkdir()
     (OUT / "data" / "showcase.json").write_text(json.dumps(data))
-    print("Built %s with %d Python files, %d AI documents; facts: %s" % (
-        OUT, len(names), len(docs), {k: v for k, v in data["facts"].items() if k != "kcu_bars"}))
+    print("Built %s (version %s) with %d Python files, %d AI documents; facts: %s" % (
+        OUT, version, len(names), len(docs), {k: v for k, v in data["facts"].items() if k != "kcu_bars"}))

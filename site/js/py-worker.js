@@ -8,6 +8,11 @@ const PYODIDE_VERSION = "0.29.5";   // the ONE place the Pyodide version is set
 const PYODIDE_URL = "https://cdn.jsdelivr.net/npm/pyodide@" + PYODIDE_VERSION + "/";
 importScripts(PYODIDE_URL + "pyodide.js");
 
+// Version stamp from the build (?v=...), added to every file fetched below so a
+// browser never mixes new pages with old cached Python files.
+const BUILD = new URL(self.location.href).searchParams.get("v") || "";
+const fresh = (url) => url + (BUILD ? "?v=" + BUILD : "");
+
 let pythonReady = null;   // one shared promise, so Python loads only once
 
 async function startPython() {
@@ -17,10 +22,10 @@ async function startPython() {
 
   // Copy our model files into Pyodide's virtual file system.
   // (Paths are relative to this worker file, which lives in js/.)
-  const files = await (await fetch("../py/manifest.json")).json();
+  const files = await (await fetch(fresh("../py/manifest.json"))).json();
   pyodide.FS.mkdirTree("/home/pyodide/phsim");
   for (const name of files) {
-    const text = await (await fetch("../py/phsim/" + name)).text();
+    const text = await (await fetch(fresh("../py/phsim/" + name))).text();
     pyodide.FS.writeFile("/home/pyodide/phsim/" + name, text);
   }
   pyodide.runPython("import sys; sys.path.insert(0, '/home/pyodide'); import phsim.api");
