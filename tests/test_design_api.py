@@ -106,3 +106,19 @@ def test_default_designs_have_equal_total_volume():
     assert len(set(totals.values())) == 1, totals
     api_totals = {n: sum(s["V"] for s in st) for n, st in json.loads(api.defaults())["design"]["designs"].items()}
     assert len(set(api_totals.values())) == 1, api_totals
+
+
+def test_stability_reports_all_three_disturbance_gains():
+    """Plan eq. L2: dpH/dCw = -(alpha/beta) * Q_in/Q, shown in the Tool (critique 2, 2.5)."""
+    from phsim.chemistry import buffer_capacity, fraction_ionized
+    p = json.loads(api.defaults())
+    p["influent"]["Cw"] = 0.005
+    p["stages"][0]["SP"] = 5.0
+    stage = _strict_json(api.stability(json.dumps(p)))["stages"][0]
+    F = 36.0                                                  # m3/h
+    Q = F + stage["FR"]
+    from phsim.titration import influent_stream, mix_with_reagent
+    from phsim.constants import per_hour_to_per_second as si
+    out = mix_with_reagent(influent_stream(si(F), 0.01, 0.005), si(stage["FR"]), 1.0)
+    expected = -fraction_ionized(out.pH) / buffer_capacity(out.pH, out.w) * F / Q
+    assert stage["K_Cw"] == pytest.approx(expected, rel=1e-9)

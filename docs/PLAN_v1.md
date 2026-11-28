@@ -2,7 +2,8 @@
 
 Course: Process Dynamics & Controls (3rd-year ChE). AI-written code; the student must be able
 to explain every equation and every important line.
-Status: **implemented (all milestones M0–M8).** 71 pytest tests pass; site verified in headless
+Status: **implemented (all milestones M0–M8).** 71 pytest tests passed at the end of the build (the count has grown
+since; see the Home page or CI); site verified in headless
 Chromium. Deviations from this plan are listed in README.md ("Changes from the plan").
 
 ---
@@ -245,7 +246,9 @@ docs/PLAN_v1.md               this file
 docs/REFERENCE_CHECKLIST.md   each citation, status (verified / unverified), page number
 ```
 
-Budget: Python core ≈ 900 lines including comments; JS ≈ 350 lines. Every function ≤ ~30
+Budget: Python core ≈ 900 lines including comments; JS ≈ 350 lines. *(Actual at critique 2:
+1281 lines of Python in `src/phsim/`, including `api.py`, `theory_map.py` and `verify.py`; the
+estimate is kept here as part of the record.)* Every function ≤ ~30
 lines, with a docstring naming the equation it implements, e.g. `"""Implements (E3)."""`.
 
 **Theory page shows the exact code:** the browser calls Python's `inspect.getsource()` on the

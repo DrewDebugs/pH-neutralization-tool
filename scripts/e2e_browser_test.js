@@ -87,6 +87,7 @@ const statusIs = (re) => (s) => new RegExp(s).test(document.getElementById('stat
   const light = await browser.newContext({ viewport: { width: 1440, height: 1000 }, colorScheme: 'light' }); await wireContext(light);
   const home = await light.newPage(); await wire(home);
   await home.goto('http://localhost:8765/index.html');
+  await home.waitForFunction(() => /rings between/.test(document.getElementById('showcase-caption').textContent), null, { timeout: 20000 });
   await home.waitForFunction(() => document.querySelector('#kcu-bars rect') && document.querySelector('#showcase-plant .pv-svg'), null, { timeout: 30000 });
   await home.waitForTimeout(1500);
   console.log('home facts:', await home.evaluate(() => [...document.querySelectorAll('[data-fact]')].slice(0, 6).map((e) => e.dataset.fact + '=' + e.textContent).join(' ')));
@@ -100,8 +101,10 @@ const statusIs = (re) => (s) => new RegExp(s).test(document.getElementById('stat
   await home.goto('http://localhost:8765/model-comparison.html');
   await home.waitForFunction(() => document.querySelectorAll('details[open] .md-body').length >= 2, null, { timeout: 20000 });
   console.log('model-comparison: rendered docs', await home.locator('.md-body').count(), '| compare rows', await home.locator('table.compare tr').count());
+  const cols = await home.locator('table.compare tr').first().locator('th').count();
+  if (cols !== 6) errors.push('comparison table should have 5 reviewer columns, has ' + (cols - 1));
   await home.screenshot({ path: OUT + '/model-comparison.png', fullPage: true });
-  await home.goto('http://localhost:8765/doc.html?f=review/critique-2-muse-of-implementation.md');
+  await home.goto('http://localhost:8765/doc.html?f=docs/review/critique-2-muse-of-implementation.md');
   await home.waitForFunction(() => /Verdict/.test(document.getElementById('doc-viewer').textContent), null, { timeout: 20000 });
   await home.goto('http://localhost:8765/doc.html?f=../../etc/passwd');
   await home.waitForFunction(() => /Unknown document/.test(document.getElementById('doc-viewer').textContent), null, { timeout: 20000 });

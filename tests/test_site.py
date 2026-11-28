@@ -31,10 +31,10 @@ def test_pyodide_version_is_set_in_exactly_one_place():
 
 def test_ai_pages_only_link_to_documents_that_exist():
     """Every document the AI Process / Model Comparison pages show must exist in docs/."""
-    docs = SITE.parent / "docs"
+    root = SITE.parent
     for name in ("ai-process.html", "model-comparison.html"):
         html = (SITE / name).read_text()
         refs = set(re.findall(r'(?:doc\.html\?f=|data-doc(?:-inline)?=")([\w./-]+\.md)', html))
         assert refs, name
         for ref in refs:
-            assert (docs / ref).exists(), (name, ref)
+            assert (root / ref).exists(), (name, ref)

@@ -44,7 +44,10 @@
               <p class="caption">Slope of the titration curve, which is K<sub>p</sub> of the linearized tank.</p></div>
             <div class="card plot-card wide"><div class="head"><h3>Closed-loop pH</h3><span class="tagline">solid true · dotted measured · dashed SP</span></div>
               <div id="plot-response" class="plot tall"></div>
-              <p class="caption">Response to the disturbance steps on the left. Vertical lines mark each step.</p></div>
+              <p class="caption">Response to the disturbance steps on the left. Vertical lines mark each step.
+                <strong>Default case:</strong> one tank at pH 7 rings between about pH 3.5 and 10.3 and only settles after ~90 min
+                (lightly damped, ζ ≈ 0.04). No PI tuning keeps one tank inside pH 6–8 for this upset: that is the case for staging.
+                Try “2 stages + auto-tune”.</p></div>
             <div class="card plot-card"><div class="head"><h3>Reagent flow</h3><span class="tagline">dotted = valve maximum</span></div>
               <div id="plot-flow" class="plot"></div>
               <p class="caption">Delivered NaOH flow per stage. Flat at the dotted line means the valve is saturated.</p></div>

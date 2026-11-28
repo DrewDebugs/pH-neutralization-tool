@@ -30,7 +30,9 @@ DEFAULTS = {
         {"V": 10.0, "CR": 0.01, "FR_max": 0.72, "SP": 7.0, "Kc": 0.002, "tauI": 45.0},
     ],
     "instruments": {"tau_v": 5.0, "tau_m": 15.0, "theta": 0.0},
-    "sim": {"t_end": 60.0, "dt": 1.0, "anti_windup": True},
+    # 120 min: the default single tank at pH 7 rings (zeta ~ 0.04) and only settles
+    # after ~90 min, so a 60-min window would hide the settling (critique 2, finding 2.1).
+    "sim": {"t_end": 120.0, "dt": 1.0, "anti_windup": True},
     "disturbances": [{"t": 5.0, "F": None, "Ca": 0.012, "Cw": None},
                      {"t": 30.0, "F": 30.0, "Ca": None, "Cw": None}],
     "design": {
@@ -159,7 +161,7 @@ def stability(params_json):
         analysis.append({
             "SP": s.SP, "pH_reached": lin["pH"], "FR": to_h(FR),
             "Kp": lin["Kp"] / 3600.0, "tau": lin["tau"],
-            "K_flow": lin["K_flow"] / 3600.0, "K_Ca": lin["K_Ca"],
+            "K_flow": lin["K_flow"] / 3600.0, "K_Ca": lin["K_Ca"], "K_Cw": lin["K_Cw"],
             "Kcu": to_h(Kcu), "Pu": Pu, "Kc_zn": to_h(Kc_zn), "tauI_zn": tauI_zn,
             "char_poly": poly, "stable_now": is_stable(poly),
         })

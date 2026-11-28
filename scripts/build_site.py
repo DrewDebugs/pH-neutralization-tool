@@ -49,7 +49,9 @@ def copy_model():
 
 
 # ------------------------------------------------------------ AI-section documents
-AI_DOC_SOURCES = ["docs/PLAN_v1.md", "docs/REFERENCE_CHECKLIST.md", "docs/HAND_CALCULATIONS.md", "docs/ai-log/*.md", "docs/review/*.md", "docs/review/archive/*.md"]
+AI_DOC_SOURCES = ["docs/PLAN_v1.md", "docs/REFERENCE_CHECKLIST.md", "docs/HAND_CALCULATIONS.md", "docs/ai-log/*.md",
+                  "docs/review/*.md", "docs/review/archive/*.md", "docs/review/muse-harness-original/*.md",
+                  "tools/compare/README.md"]
 AI_DOC_SKIP = {"02_REVIEW_BUNDLE.md"}      # 130 KB of code; it is in the repository
 
 
@@ -61,7 +63,7 @@ def copy_ai_docs():
         for src in sorted(ROOT.glob(pattern)):
             if src.name in AI_DOC_SKIP:
                 continue
-            rel = src.relative_to(ROOT / "docs")
+            rel = src.relative_to(ROOT)        # e.g. docs/review/x.md: links between docs still resolve
             dest = OUT / "ai-docs" / rel
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(src, dest)

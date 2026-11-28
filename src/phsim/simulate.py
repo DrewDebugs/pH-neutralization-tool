@@ -62,6 +62,8 @@ def largest_allowed_dt(stages, instruments, F):
     Fastest of: valve lag, probe lag, and each tank residence time V/F.
     The tank ODEs are linear, so RK4 at this step is very accurate.
     """
+    # V/F (influent flow), not V/Q (influent + reagent): with ~1 % reagent the difference is
+    # ~1 %, and in practice the 5 s valve lag sets dt (0.5 s), far below V/(10F) (critique 2).
     candidates = [s.V / F for s in stages]
     for tau in (instruments.tau_v, instruments.tau_m):
         if tau > 0.0:

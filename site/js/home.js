@@ -97,7 +97,7 @@ function setupShowcase(data) {
   };
   const view = createPlantView(el, sets.single, { seconds: 16 });
   const captions = {
-    single: `One tank, set point pH 7, tuned by Ziegler–Nichols: the loop limit-cycles between pH ${f.single_min} and ${f.single_max}. The effluent is out of spec most of the time.`,
+    single: `One tank, set point pH 7, tuned by Ziegler–Nichols: the tank rings between pH ${f.single_min} and ${f.single_max} for over an hour (lightly damped, not a limit cycle) before it settles. No PI tuning keeps a single tank in spec for this upset.`,
     staged: `Two stages: 1 M caustic to pH 4, then 0.01 M caustic to pH 7. Same disturbances; the effluent stays between pH ${f.staged_min} and ${f.staged_max}.`,
   };
   document.querySelectorAll("[data-show]").forEach((b) => b.addEventListener("click", () => {

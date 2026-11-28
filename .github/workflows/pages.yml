@@ -30,6 +30,8 @@ jobs:
           python-version: "3.13"
       - run: pip install -r requirements-dev.txt
       - run: pytest -q
+      - name: Outside reviewer's comparison harness (reference cases)
+        run: python tools/compare/compare_builds.py --a src --slow --out compare_report.json
       - run: python scripts/build_site.py
       - uses: actions/setup-node@v6
         with:

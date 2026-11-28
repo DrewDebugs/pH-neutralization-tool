@@ -26,7 +26,8 @@ src/phsim/         the model: pure Python, standard library only. The SAME files
   design.py        1/2/3-stage comparison: valve rangeability and resolution
   api.py           JSON bridge for the web page (the only place units are converted)
   theory_map.py    which function implements which equation (used by the Theory page)
-tests/             pytest: 74 tests; numpy/scipy are used only here, as independent cross-checks
+tests/             pytest; numpy/scipy are used only here, as independent cross-checks
+tools/compare/     reference-case harness (written by Muse, improved; runs in CI)
 site/              the website source
   *.html           one file per page (content only)
   _partials/       head.html, header.html (menu), footer.html: inserted into every page by the build
@@ -110,7 +111,7 @@ limit at set point 4, and the anti-windup test.
 
 | Item | Value |
 |---|---|
-| Tests | 74 passed, ~15–20 s |
+| Tests | all pass in CI on every push; the current count is shown on the Home page (computed at build time) |
 | Pyodide | 0.29.5 (set in `site/js/py-worker.js`), from `cdn.jsdelivr.net/npm/pyodide@…` (~12 MB, cached after the first visit) |
 | Python ready + first full run (headless Chromium) | ~4–5 s |
 | One full Run (titration + stability + 60 min simulation) | ~1 s, in a background thread (the page stays responsive) |
@@ -126,7 +127,12 @@ limit at set point 4, and the anti-windup test.
   required in the model, `chemistry.solve_pH` can be swapped for `scipy.optimize.brentq`.
 - **Time step is capped** at (fastest time constant)/10, e.g. 0.5 s with a 5 s valve lag.
 - **Ziegler–Nichols is aggressive.** Auto-tune uses Z–N from the Routh Kc,u; Z–N aims for
-  quarter-amplitude decay, so oscillatory responses are expected. Halve Kc and compare.
+  quarter-amplitude decay (Seborg §12.3: "excessively oscillatory"). For the default single
+  tank at pH 7 the linear loop is barely damped (ζ ≈ 0.04): it rings from pH 3.5 to 10.3 and
+  settles after ~90 min. Detuning does not rescue it: across 20 PI tunings (0.1–0.45 Kc,u,
+  τI 45–990 s) the outlet is outside pH 6–8 for 91–92 % of the hour (test
+  `test_no_PI_tuning_keeps_a_single_tank_in_spec`). One tank on the steep part of the curve,
+  with a 16.5-min residence time, cannot absorb a 20 % load step; staging can.
 - **Acetic acid in the design helper** is a scenario button, not the default: with the
   default intermediate set points (below the acetic pKa of 4.76) every design becomes
   infeasible, which is itself a design lesson (see the note on the Tool page).

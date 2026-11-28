@@ -20,15 +20,15 @@
     <section class="wrap">
       <div class="section-head"><div class="eyebrow">At a glance</div><h2>Side by side</h2></div>
       <div class="card scroll-x"><table class="grid compare">
-        <tr><th></th><th>Claude Code</th><th>Muse: critique 1</th><th>Muse: critique 2</th><th>Gemini</th></tr>
-        <tr><th>Role</th><td>Built everything</td><td>Reviewed the brief</td><td>Reviewed the implementation</td><td>Independent build, then review + comparison</td></tr>
-        <tr><th>Was given</th><td>My prompts</td><td>Only the original prompt</td><td>Plan, code, tests, docs (review bundle)</td><td>Original prompt first; bundle only after its own build</td></tr>
-        <tr><th>Memory-free?</th><td>n/a</td><td><span class="badge fail">no</span> cited my other project</td><td><span class="badge fail">no</span> said so itself</td><td><span class="badge ok">intended</span></td></tr>
-        <tr><th>Ran the code?</th><td>Yes: 77 tests in CI before every deploy</td><td>No code existed to run</td><td>Yes: reran 74 model tests</td><td class="muted">pending</td></tr>
-        <tr><th>Numbers checked</th><td>All hand calculations match the model to 4 decimals</td><td>6 of 7 correct; gain at equivalence 40&times; too low</td><td>All correct; retracted critique 1&rsquo;s error</td><td class="muted">pending</td></tr>
-        <tr><th>Findings that changed the project</th><td>&mdash;</td><td>2 (equal total volume across designs; probe-lag domain)</td><td>1 medium + 4 minor, fixes planned</td><td class="muted">pending</td></tr>
-        <tr><th>Claims that did not hold up</th><td>16 mistakes caught (tests, the student, the reviewers)</td><td>&ldquo;solve_ivp is stiff&rdquo; (not with reaction invariants)</td><td>Its fixes (a) and (b) for the ringing default do not work</td><td class="muted">pending</td></tr>
-        <tr><th>Verdict</th><td>&mdash;</td><td>&ldquo;Do not build from this brief as written&rdquo;</td><td>&ldquo;Approve, with one medium finding&rdquo;</td><td class="muted">pending</td></tr>
+        <tr><th></th><th>Claude Code</th><th>Muse: critique 1</th><th>Muse: critique 2</th><th>Muse: harness</th><th>Gemini</th></tr>
+        <tr><th>Role</th><td>Built everything</td><td>Reviewed the brief</td><td>Reviewed the implementation</td><td>Wrote a tool to compare two builds</td><td>Independent build, then review + comparison</td></tr>
+        <tr><th>Was given</th><td>My prompts</td><td>Only the original prompt</td><td>Plan, code, tests, docs (review bundle)</td><td>The review bundle</td><td>Original prompt only so far (plan done); bundle after its own build</td></tr>
+        <tr><th>Memory-free?</th><td>n/a</td><td><span class="badge fail">no</span> cited my other project</td><td><span class="badge fail">no</span> said so itself</td><td><span class="badge fail">no</span></td><td><span class="badge ok">intended</span></td></tr>
+        <tr><th>Ran the code?</th><td>Yes: every test, the harness and a browser test in CI before every deploy</td><td>No code existed to run</td><td>Yes: reran 74 model tests</td><td>Yes: 48/48 on this build</td><td class="muted">Not yet (plan only)</td></tr>
+        <tr><th>Numbers checked</th><td>All hand calculations match the model to 4 decimals</td><td>6 of 7 correct; gain at equivalence 40&times; too low</td><td>All correct; retracted critique 1&rsquo;s error</td><td>Its claims reproduced exactly</td><td>Plan only: 2 measured weak points (finite-difference gain at pH 7 gives 1&ndash;9 % of the true value; [0,&nbsp;14] bracket)</td></tr>
+        <tr><th>Findings that changed the project</th><td>&mdash;</td><td>2 (equal total volume across designs; probe-lag domain)</td><td>1 medium + 4 minor: <strong>all fixed</strong>, with tests</td><td>Adopted into the repository and CI, improved</td><td>1 idea adopted (buttons wait for Python)</td></tr>
+        <tr><th>Claims that did not hold up</th><td>16 mistakes caught (tests, the student, the reviewers)</td><td>&ldquo;solve_ivp is stiff&rdquo; (not with reaction invariants)</td><td>Its fixes (a) and (b) for the ringing default do not work</td><td>Missed a planted gain-formula bug (expected values used the same formula)</td><td>&ldquo;ODE solver stiffness&rdquo; (not with reaction invariants)</td></tr>
+        <tr><th>Verdict</th><td>&mdash;</td><td>&ldquo;Do not build from this brief as written&rdquo;</td><td>&ldquo;Approve, with one medium finding&rdquo;</td><td>&mdash; (a tool)</td><td class="muted">pending</td></tr>
       </table></div>
       <p class="hint">Model names are as each tool reported them. Full documents and verifications below.</p>
     </section>
@@ -37,23 +37,35 @@
       <div class="section-head"><div class="eyebrow">Review 1</div><h2>Muse critiques the brief</h2>
         <p class="lead" style="font-size:1rem">Given only my original prompt, Muse treated it as a specification and checked its chemistry and control claims.
           Most of its &ldquo;must-fixes&rdquo; were gaps in the prompt that the plan had already filled; two changed the project.</p></div>
-      <details class="group doc-group" data-doc="review/critique-1-verification.md" open><summary><span class="dot"></span>Verification: every point checked</summary><div class="body doc-slot"></div></details>
-      <details class="group doc-group" data-doc="review/critique-1-muse-of-brief.md"><summary><span class="dot"></span>Muse&rsquo;s critique (verbatim)</summary><div class="body doc-slot"></div></details>
+      <details class="group doc-group" data-doc="docs/review/critique-1-verification.md" open><summary><span class="dot"></span>Verification: every point checked</summary><div class="body doc-slot"></div></details>
+      <details class="group doc-group" data-doc="docs/review/critique-1-muse-of-brief.md"><summary><span class="dot"></span>Muse&rsquo;s critique (verbatim)</summary><div class="body doc-slot"></div></details>
     </section>
 
     <section class="wrap">
       <div class="section-head"><div class="eyebrow">Review 2</div><h2>Muse critiques the implementation</h2>
         <p class="lead" style="font-size:1rem">With the full code and tests, Muse reproduced every number and approved. Its medium finding was real,
           but a 20-tuning check showed something stronger than it claimed: no PI tuning lets a single tank at pH 7 handle the default upset.</p></div>
-      <details class="group doc-group" data-doc="review/NEXT_STEPS_after_critique_2.md" open><summary><span class="dot"></span>Verification and next steps</summary><div class="body doc-slot"></div></details>
-      <details class="group doc-group" data-doc="review/critique-2-muse-of-implementation.md"><summary><span class="dot"></span>Muse&rsquo;s critique (verbatim)</summary><div class="body doc-slot"></div></details>
+      <details class="group doc-group" data-doc="docs/review/NEXT_STEPS_after_critique_2.md" open><summary><span class="dot"></span>Verification and next steps</summary><div class="body doc-slot"></div></details>
+      <details class="group doc-group" data-doc="docs/review/critique-2-muse-of-implementation.md"><summary><span class="dot"></span>Muse&rsquo;s critique (verbatim)</summary><div class="body doc-slot"></div></details>
     </section>
 
     <section class="wrap">
-      <div class="section-head"><div class="eyebrow">Review 3</div><h2>Gemini: independent build and comparison</h2>
-        <p class="lead" style="font-size:1rem"><span class="badge fail">pending</span> Gemini builds its own version from the same prompt without seeing this one,
-          then reviews this one and fills a side-by-side table of fixed reference cases from both builds.</p></div>
-      <details class="group doc-group" data-doc="review/GEMINI_REVIEW_KIT.md"><summary><span class="dot"></span>Exactly what Gemini is given</summary><div class="body doc-slot"></div></details>
+      <div class="section-head"><div class="eyebrow">Review 3</div><h2>Muse&rsquo;s comparison harness</h2>
+        <p class="lead" style="font-size:1rem">Muse wrote a tool that runs the same reference cases on two builds. Its reported results reproduced exactly.
+          A deliberately planted bug (the weak-acid term deleted from the gain formula) passed it unnoticed, because its expected gains used the same formula as the build.
+          The improved version computes them independently, catches the bug, and runs on every push.</p></div>
+      <details class="group doc-group" data-doc="tools/compare/README.md" open><summary><span class="dot"></span>Improved harness: cases, planted-bug results, changes</summary><div class="body doc-slot"></div></details>
+      <details class="group doc-group" data-doc="docs/ai-log/04-muse-comparison-harness.md"><summary><span class="dot"></span>Log and re-check of Muse&rsquo;s claims</summary><div class="body doc-slot"></div></details>
+      <details class="group doc-group" data-doc="docs/review/muse-harness-original/README_compare.md"><summary><span class="dot"></span>Muse&rsquo;s original README (verbatim)</summary><div class="body doc-slot"></div></details>
+    </section>
+
+    <section class="wrap">
+      <div class="section-head"><div class="eyebrow">Review 4</div><h2>Gemini: independent build and comparison</h2>
+        <p class="lead" style="font-size:1rem">Gemini planned its own version from the same prompt without seeing this one. Same core method; three measured weak points;
+          one good idea adopted. <span class="badge fail">pending</span> its code, its critique of this project, and the reference-case table from both builds.</p></div>
+      <details class="group doc-group" data-doc="docs/review/gemini-1-plan-comparison.md" open><summary><span class="dot"></span>Gemini&rsquo;s plan vs. this project&rsquo;s plan</summary><div class="body doc-slot"></div></details>
+      <details class="group doc-group" data-doc="docs/review/gemini-1-plan.md"><summary><span class="dot"></span>Gemini&rsquo;s plan (verbatim)</summary><div class="body doc-slot"></div></details>
+      <details class="group doc-group" data-doc="docs/review/GEMINI_REVIEW_KIT.md"><summary><span class="dot"></span>Exactly what Gemini is given</summary><div class="body doc-slot"></div></details>
     </section>
 
     <section class="wrap">

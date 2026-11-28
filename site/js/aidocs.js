@@ -53,7 +53,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const f = new URLSearchParams(location.search).get("f") || "";
     const list = await (await fetch(AIDOCS_BASE + "manifest.json")).json();
     if (!list.includes(f)) { viewer.innerHTML = '<p class="fail">Unknown document.</p>'; return; }
-    document.getElementById("doc-path").textContent = "docs/" + f;
+    document.getElementById("doc-path").textContent = f;
     document.title = f.split("/").pop() + " · pH Neutralization Tool";
     renderDoc(f, viewer);
   }

@@ -23,7 +23,7 @@
       <ol class="timeline">
         <li class="tl-item">
           <div class="tl-meta"><span class="tl-date">Nov 23</span><span class="tl-who">Claude Code</span></div>
-          <div class="card tl-card"><h3>1. The plan</h3><p>One detailed prompt (goal, audience, constraints, model scope, verification). The AI asked three clarifying questions, then wrote a plan with every equation, assumption, milestone and planned test.</p><a class="doc-link" href="doc.html?f=PLAN_v1.md">Read the plan</a></div>
+          <div class="card tl-card"><h3>1. The plan</h3><p>One detailed prompt (goal, audience, constraints, model scope, verification). The AI asked three clarifying questions, then wrote a plan with every equation, assumption, milestone and planned test.</p><a class="doc-link" href="doc.html?f=docs/PLAN_v1.md">Read the plan</a></div>
         </li>
         <li class="tl-item">
           <div class="tl-meta"><span class="tl-date">Nov 23</span><span class="tl-who">Claude Code</span></div>
@@ -35,19 +35,27 @@
         </li>
         <li class="tl-item">
           <div class="tl-meta"><span class="tl-date">Nov 28</span><span class="tl-who">Student + Claude Code</span></div>
-          <div class="card tl-card"><h3>4. Every source checked against the books</h3><p>I checked each citation myself (Seborg, Harris, eCFR, journal papers, a valve datasheet). The AI only recorded what I found. Along the way the model's charge balance exposed a typo in a published paper's equation, now a permanent test.</p><a class="doc-link" href="doc.html?f=REFERENCE_CHECKLIST.md">Reference checklist</a><a class="doc-link" href="doc.html?f=HAND_CALCULATIONS.md">Hand calculations</a></div>
+          <div class="card tl-card"><h3>4. Every source checked against the books</h3><p>I checked each citation myself (Seborg, Harris, eCFR, journal papers, a valve datasheet). The AI only recorded what I found. Along the way the model's charge balance exposed a typo in a published paper's equation, now a permanent test.</p><a class="doc-link" href="doc.html?f=docs/REFERENCE_CHECKLIST.md">Reference checklist</a><a class="doc-link" href="doc.html?f=docs/HAND_CALCULATIONS.md">Hand calculations</a></div>
         </li>
         <li class="tl-item">
           <div class="tl-meta"><span class="tl-date">Nov 28</span><span class="tl-who">Muse</span></div>
-          <div class="card tl-card"><h3>5. Critique 1: of the brief</h3><p>Muse reviewed only my original prompt. Six of its seven numbers were right; one was 40&times; too low. Two of its points changed the project.</p><a class="doc-link" href="doc.html?f=review/critique-1-muse-of-brief.md">Critique</a><a class="doc-link" href="doc.html?f=review/critique-1-verification.md">Verification</a></div>
+          <div class="card tl-card"><h3>5. Critique 1: of the brief</h3><p>Muse reviewed only my original prompt. Six of its seven numbers were right; one was 40&times; too low. Two of its points changed the project.</p><a class="doc-link" href="doc.html?f=docs/review/critique-1-muse-of-brief.md">Critique</a><a class="doc-link" href="doc.html?f=docs/review/critique-1-verification.md">Verification</a></div>
         </li>
         <li class="tl-item">
           <div class="tl-meta"><span class="tl-date">Nov 28</span><span class="tl-who">Muse</span></div>
-          <div class="card tl-card"><h3>6. Critique 2: of the implementation</h3><p>Muse ran the model and tests itself and approved, with one medium finding: the default single tank at pH 7 rings for an hour. Checking it showed its first two fixes fail, and exposed two of Claude Code's own mistakes.</p><a class="doc-link" href="doc.html?f=review/critique-2-muse-of-implementation.md">Critique</a><a class="doc-link" href="doc.html?f=review/NEXT_STEPS_after_critique_2.md">Verification and next steps</a></div>
+          <div class="card tl-card"><h3>6. Critique 2: of the implementation</h3><p>Muse ran the model and tests itself and approved, with one medium finding: the default single tank at pH 7 rings for an hour. Checking it showed its first two fixes fail, and exposed two of Claude Code's own mistakes. All its findings are now fixed, each with a test.</p><a class="doc-link" href="doc.html?f=docs/review/critique-2-muse-of-implementation.md">Critique</a><a class="doc-link" href="doc.html?f=docs/review/NEXT_STEPS_after_critique_2.md">Verification and next steps</a></div>
+        </li>
+        <li class="tl-item">
+          <div class="tl-meta"><span class="tl-date">Nov 28</span><span class="tl-who">Muse</span></div>
+          <div class="card tl-card"><h3>7. A comparison harness</h3><p>Muse wrote a tool that runs the same reference cases on two builds. Its claims reproduced exactly, but a deliberately planted bug in the gain formula slipped past it; the improved harness catches it and now runs on every push.</p><a class="doc-link" href="doc.html?f=docs/ai-log/04-muse-comparison-harness.md">Log and re-check</a><a class="doc-link" href="doc.html?f=tools/compare/README.md">Improved harness</a></div>
+        </li>
+        <li class="tl-item">
+          <div class="tl-meta"><span class="tl-date">Nov 28</span><span class="tl-who">Gemini</span></div>
+          <div class="card tl-card"><h3>8. Gemini's own plan</h3><p>Without seeing this project, Gemini planned its own version from the same prompt: same core method, with three measurable weak points. One of its ideas was adopted.</p><a class="doc-link" href="doc.html?f=docs/review/gemini-1-plan.md">Gemini's plan</a><a class="doc-link" href="doc.html?f=docs/review/gemini-1-plan-comparison.md">Comparison</a></div>
         </li>
         <li class="tl-item">
           <div class="tl-meta"><span class="tl-date">Pending</span><span class="tl-who">Gemini</span></div>
-          <div class="card tl-card"><h3>7. Independent build and critique</h3><p>A reviewer with no memory of the project builds its own version from the same prompt, then critiques this one and compares the two on fixed reference cases.</p><a class="doc-link" href="doc.html?f=review/GEMINI_REVIEW_KIT.md">What Gemini is given</a></div>
+          <div class="card tl-card"><h3>9. Gemini's code and critique</h3><p>Gemini builds its code, then critiques this project and fills a side-by-side table of reference cases from both builds.</p><a class="doc-link" href="doc.html?f=docs/review/GEMINI_REVIEW_KIT.md">What Gemini is given</a></div>
         </li>
       </ol>
     </section>
@@ -77,7 +85,7 @@
     <section class="wrap">
       <div class="section-head"><div class="eyebrow">The record</div><h2>Every prompt, verbatim, and every mistake caught</h2>
         <p class="lead" style="font-size:1rem">The build log, exactly as kept in the repository (<code>docs/ai-log/</code>).</p></div>
-      <div class="card"><div data-doc-inline="ai-log/01-claude-build-session.md"></div></div>
+      <div class="card"><div data-doc-inline="docs/ai-log/01-claude-build-session.md"></div></div>
     </section>
   </main>
   <!--#include footer-->

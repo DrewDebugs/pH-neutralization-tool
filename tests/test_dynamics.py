@@ -152,3 +152,36 @@ def test_K5_dead_time_delays_measurement_exactly():
     n = round(10.0 / out["dt"])                 # dead time in steps (dt may be capped)
     assert pH[n] != pH[0]
     assert measured[n:] == pH[:-n]
+
+
+# ---- Critique 2, finding 2.1: the default single tank at pH 7 ---------------------
+def _default_sim(**stage_changes):
+    import json
+    from phsim import api
+    p = json.loads(api.defaults())
+    p["stages"][0].update(stage_changes)
+    return json.loads(api.simulation(json.dumps(p)))
+
+
+def test_default_simulation_rings_then_settles():
+    """The default view is deliberate: lightly damped ringing (not a limit cycle) that
+    has settled at pH 7 by the end of the default 120-min run."""
+    out = _default_sim()
+    t, pH = np.array(out["t"]), np.array(out["pH"][0])
+    assert t[-1] == pytest.approx(120.0)
+    assert 3.3 < pH.min() < 3.6 and 10.2 < pH.max() < 10.5
+    assert np.max(np.abs(pH[t > 110] - 7.0)) < 0.05
+
+
+@pytest.mark.parametrize("Kc_frac", [0.45, 0.3, 0.2, 0.1])
+@pytest.mark.parametrize("tauI", [45.0, 990.0])
+def test_no_PI_tuning_keeps_a_single_tank_in_spec(Kc_frac, tauI):
+    """Detuning is not the fix: for the default 20 % acid step, every tuning in the grid
+    leaves the single tank outside pH 6-8 for most of the first hour."""
+    from phsim import api
+    import json
+    Kcu = json.loads(api.stability("{}"))["stages"][0]["Kcu"]       # (m3/h)/pH
+    out = _default_sim(Kc=Kc_frac * Kcu, tauI=tauI)
+    t, pH = np.array(out["t"]), np.array(out["pH"][0])
+    first_hour = pH[t <= 60]
+    assert np.mean(np.abs(first_hour - 7.0) > 1.0) > 0.85

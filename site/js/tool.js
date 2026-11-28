@@ -249,11 +249,13 @@ function drawStability(st, params) {
     <td>${fmt(a.Kp)} / (${fmt(a.tau)} s + 1)</td>
     <td>${fmt(a.Kcu)}</td><td>${a.Pu ? fmt(a.Pu) : "—"}</td>
     <td>${fmt(a.Kc_zn)} / ${a.tauI_zn ? fmt(a.tauI_zn) : "—"}</td>
+    <td>${fmt(a.K_flow)} · ${fmt(a.K_Ca)} · ${fmt(a.K_Cw)}</td>
     <td>${badge(a.stable_now, "stable", "unstable")}</td></tr>`).join("");
   $("stage-analysis").innerHTML = `<table class="grid">
     <tr><th>Stage</th><th>SP</th><th>F<sub>R</sub> <span class="unit">m³/h</span></th>
       <th>G<sub>p</sub>(s) <span class="unit">pH per m³/h</span></th>
-      <th>K<sub>c,u</sub></th><th>P<sub>u</sub> <span class="unit">s</span></th><th>Z–N K<sub>c</sub> / τ<sub>I</sub></th><th>Your tuning</th></tr>
+      <th>K<sub>c,u</sub></th><th>P<sub>u</sub> <span class="unit">s</span></th><th>Z–N K<sub>c</sub> / τ<sub>I</sub></th>
+      <th>Disturbance gains: inlet flow · HCl · acetic <span class="unit">pH per m³/h · pH per M · pH per M</span></th><th>Your tuning</th></tr>
     ${rows}</table>`;
 }
 
@@ -395,6 +397,7 @@ async function applyDesignScenario(name) {
 }
 
 async function init() {
+  lockButtons(true);            // idea from Gemini's plan: nothing to click until Python is ready
   setStatus("Loading Python in your browser (first visit downloads ~12 MB)…", true);
   DEFAULTS = await callPy("defaults", undefined, (t) => setStatus(t, true));
   buildMainForm();

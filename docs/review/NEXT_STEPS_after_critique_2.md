@@ -69,3 +69,25 @@ Every claim below was re-checked by Claude Code against the code before planning
 3. Adopt any improvement from Muse's build that holds up, each with a test.
 4. Write the **AI Process** and **Model Comparison** pages from `docs/ai-log/` and `docs/review/`.
 5. Then: What I Learned (student), video and transcript (student).
+
+---
+
+## Status update (2026-11-28)
+
+All of 2A is done, with tests (88 tests passing):
+
+| # | Done |
+|---|---|
+| 1 | Default run 120 min; note under the closed-loop plot; `test_default_simulation_rings_then_settles` |
+| 2 | `test_no_PI_tuning_keeps_a_single_tank_in_spec` (8-tuning grid in the test suite; the 20-tuning grid was run once) |
+| 3 | Home caption: "rings … (lightly damped, not a limit cycle)" |
+| 4 | README: the "halve Kc" advice replaced by the tuning result |
+| 5 | Test counts no longer typed into the README; plan status line annotated |
+| 6 | Plan §2: actual 1281 lines recorded next to the 900 budget |
+| 7 | Tool's linear-analysis table shows flow, HCl and acetic disturbance gains; `test_stability_reports_all_three_disturbance_gains` |
+| 8 | Comment on V/F vs V/Q in `largest_allowed_dt` |
+| 9 | AI log 03; review pages on the website |
+
+2C (comparison) has started: Muse supplied a comparison harness (AI log 04; improved and now in
+CI) and Gemini supplied its plan (AI log 05). Still waiting: Gemini's code and critique; Muse's and
+Gemini's full prompts.
