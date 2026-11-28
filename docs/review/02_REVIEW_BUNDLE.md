@@ -1,6 +1,6 @@
 # Review bundle: pH neutralization design & control tool
 
-Version: git commit `01e83bc`.  
+Version: git commit `78c97da`.  
 Live site: https://drewdebugs.github.io/pH-neutralization-tool/  
 Repository: https://github.com/DrewDebugs/pH-neutralization-tool
 
@@ -11,7 +11,7 @@ Contents, in order: README, the original plan, hand calculations, reference chec
 ```text
 ......................................................................Routh Kcu=0.0006264  simulated=0.0006268  (0.06%); Pu=53.87 s, sim=53.87 s
 ..Pade Kcu=0.0001898  simulated (true dead time)=0.0001863  (-1.82%); Pu=106.3, sim=107.5
-88 passed in 14.29s
+103 passed in 14.56s
 ```
 
 
@@ -811,8 +811,8 @@ Google Books, publisher site), write the edition and page, and change the status
 | 2 | Ziegler & Nichols, "Optimum settings for automatic controllers," *Trans. ASME* 64 (1942) 759–768 | PI tuning Kc = 0.45 Kc,u, τI = Pu/1.2 | `linear.ziegler_nichols_pi`, Auto-tune button | **Cited by Seborg 4th ed., Section 12.3** (year 1942 confirmed). Full entry from Seborg's reference list ☐. **Factors verified via Seborg Table 12.7.** Full entry from Seborg's reference list ☐ |
 | 3 | Harris, *Quantitative Chemical Analysis*, W. H. Freeman | Charge balance method, Kw = 1.0e-14 at 25 °C, acetic acid pKa = 4.757 | `constants.py`, `chemistry.py` | Solutions manual (Ch. 9, "Monoprotic Acid-Base Equilibria", answers 9-27 to 9-30) confirms pH = pKa + log([A⁻]/[HA]) and the buffer-capacity concept. **pKa verified**: answer 9-41 states "pKa for acetic acid is 4.756" (Ka = 1.754×10⁻⁵). The model's Ka = 1.75×10⁻⁵ (pKa 4.757) is that value rounded to 3 significant figures; effect ≤ 0.001 pH. Edition of the student's copy ☐ |
 | 4 | Shinskey, F. G., *pH and pIon Control in Process and Waste Streams*, Wiley, 1973 | Background on why pH control is hard; staging | References page only | **Verified** (Google Books: Wiley, Nov. 2, 1973, 259 pp., ISBN 978-0-471-78640-5). Nothing quoted. |
-| 5 | McMillan, G. K., *Advanced pH Measurement and Control*, ISA | Background | References page only | **Found** on Google Books (https://www.google.com/books/edition/Advanced_Ph_Measurement_and_Control/eKtNUN1FeqEC); replaces the unverified "pH Measurement and Control, 2nd ed. 1994". Edition/year ☐ |
-| 6 | Lipták, B. G. (ed.), *Instrument Engineers' Handbook*, Vol. 2: Process Control and Optimization, CRC Press | pH-control background | References page only | **Found** on Google Books (https://www.google.com/books/edition/Instrument_Engineers_Handbook_Volume_Two/TxKynbyaIAMC); Seborg 4th ed. cites "Lipták, 2006". Edition/year of the found copy ☐ |
+| 5 | McMillan, G. K., *Advanced pH Measurement and Control*, ISA | Background | References page only | **Found** on Google Books (https://www.google.com/books/edition/Advanced_Ph_Measurement_and_Control/eKtNUN1FeqEC); replaces the unverified "pH Measurement and Control, 2nd ed. 1994". Muse (search, not checked by the student): 3rd ed., ISA, 2005 (McMillan & Cameron), 4th ed. 2024. Which edition the Google Books page shows ☐ |
+| 6 | Lipták, B. G. (ed.), *Instrument Engineers' Handbook*, Vol. 2: Process Control and Optimization, CRC Press | pH-control background | References page only | **Found** on Google Books (https://www.google.com/books/edition/Instrument_Engineers_Handbook_Volume_Two/TxKynbyaIAMC); Seborg 4th ed. cites "Lipták, 2006". Muse (search): 4th ed., CRC Press, Sept. 2005, ISBN 978-0-8493-1081-2 (check digit valid; Seborg cites it as 2006, plausibly the copyright year). Confirm against the Google Books page ☐ |
 | 7 | 40 CFR 133.102(c) | Default final band pH 6.0–9.0 (POTW secondary treatment) | Design helper defaults | **Verified** (eCFR text): "The effluent values for pH shall be maintained within the limits of 6.0 to 9.0 unless the publicly owned treatment works demonstrates that…" [49 FR 37006, Sept. 20, 1984; 49 FR 40405, Oct. 16, 1984]. Applies to POTWs and allows exceptions; industrial discharges follow their permit. |
 | 8 | Gustafsson & Waller, "Dynamic modeling and reaction invariant control of pH," *Chem. Eng. Sci.* 38 (1983) 389–398 | Origin of the reaction-invariant pH model | References page; `plant.py` approach | **Verified** via the reference list of T. K. Gustafsson, "pH Control" (web page, March 23, 1999, https://web.abo.fi/fak/tkf/rt/phcont/phcont.html), which lists exactly these details. |
 | 9 | McAvoy, Hsu & Lowenthal, "Dynamics of pH in controlled stirred tank reactors," *Ind. Eng. Chem. Process Des. Dev.* 11 (1972) 68–70 | Early pH CSTR dynamics (NaOH + acetic acid benchmark) | References page | **Verified** via the reference list of Sira-Ramírez & Pernía-Espinoza (2001), ref. 12, which gives exactly these details. |
@@ -2948,4 +2948,24 @@ def test_reagent_for_pH_inverts_mixing(influent):
 def test_unreachable_target_raises(influent):
     with pytest.raises(ValueError):
         reagent_for_pH(influent, 0.001, 11.5)    # 0.001 M NaOH is only pH 11
+
+
+@pytest.mark.parametrize("Ca, Cw, CR", [(0.01, 0.0, 1.0), (0.002, 0.01, 1.0), (0.002, 0.01, 0.01)])
+@pytest.mark.parametrize("target", [4.0, 4.76, 6.0, 7.0, 8.0])
+def test_reagent_flow_matches_closed_form(Ca, Cw, CR, target):
+    """Independent check of the bisection in reagent_for_pH, idea from Gemini's build.
+
+    At a FIXED target pH, alpha, [H+] and [OH-] are fixed, and the charge balance after mixing
+    is linear in FR:  F*Ca - FR*CR = (F + FR)*(h - oh) - alpha*F*Cw   (influent has no Na), so
+        FR = F * (Ca + alpha*Cw - (h - oh)) / (CR + h - oh).
+    (Gemini's version also subtracted alpha*Cw in the denominator, which is wrong with any
+    weak acid present: with 0.01 M NaOH it asked for 91,470 m3/h instead of 43 m3/h at pH 8.)
+    """
+    from phsim.chemistry import fraction_ionized
+    from phsim.constants import KW
+    F = 0.01
+    h = 10.0 ** -target
+    oh, alpha = KW / h, fraction_ionized(target)
+    closed = F * (Ca + alpha * Cw - (h - oh)) / (CR + h - oh)
+    assert reagent_for_pH(influent_stream(F, Ca, Cw), CR, target) == pytest.approx(closed, rel=1e-9)
 ```
