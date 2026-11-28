@@ -1,6 +1,6 @@
 # Review bundle: pH neutralization design & control tool
 
-Version: git commit `f782630`.  
+Version: git commit `09d9d13`.  
 Live site: https://drewdebugs.github.io/pH-neutralization-tool/  
 Repository: https://github.com/DrewDebugs/pH-neutralization-tool
 
@@ -9,9 +9,9 @@ Contents, in order: README, the original plan, hand calculations, reference chec
 ## Test run output (`pytest -q -s`)
 
 ```text
-......................................................................Routh Kcu=0.0006264  simulated=0.0006268  (0.06%); Pu=53.87 s, sim=53.87 s
+.......................................................................Routh Kcu=0.0006264  simulated=0.0006268  (0.06%); Pu=53.87 s, sim=53.87 s
 ..Pade Kcu=0.0001898  simulated (true dead time)=0.0001863  (-1.82%); Pu=106.3, sim=107.5
-108 passed in 13.86s
+109 passed in 14.72s
 ```
 
 
@@ -811,12 +811,12 @@ Google Books, publisher site), write the edition and page, and change the status
 
 | # | Source | Used for | Where in project | Status |
 |---|---|---|---|---|
-| 1 | Seborg, Edgar, Mellichamp & Doyle, *Process Dynamics and Control*, 4th ed., Wiley, 2016 | Linearization, transfer functions, Routh array, Padé approximation, PI control | `linear.py`, Theory page | **4th edition confirmed** (student's copy). **Padé: verified**: Section 6.2, p. 91, Eq. 6-29 (1/1 Padé) = the formula in `linear.loop_polynomials`. **Routh: verified**: Section 11.4.2 (printed page ☐); the text states that replacing e^(−θs) by a Padé approximation gives an *approximate* Routh analysis (our method for dead time), and (Section 11.4.1, after Eq. 11-91) that a stable 1st- or 2nd-order open loop with no time delay is stable for all positive Kc (our reason for the valve lag; test L8). **Ziegler–Nichols**: Section 12.3 cites Ziegler & Nichols (1942) and states the rules give a 1/4 decay ratio, "considered to be excessively oscillatory" (supports the README warning). **Continuous-cycling PI factors: verified**, Table 12.7 (PI: Kc = 0.45 Kcu, τI = Pu/1.2) = `linear.ziegler_nichols_pi`. Printed pages for Routh / Table 12.7 ☐ (optional) |
-| 2 | Ziegler & Nichols, "Optimum settings for automatic controllers," *Trans. ASME* 64 (1942) 759–768 | PI tuning Kc = 0.45 Kc,u, τI = Pu/1.2 | `linear.ziegler_nichols_pi`, Auto-tune button | **Cited by Seborg 4th ed., Section 12.3** (year 1942 confirmed). Full entry from Seborg's reference list ☐. **Factors verified via Seborg Table 12.7.** Full entry from Seborg's reference list ☐ |
-| 3 | Harris, *Quantitative Chemical Analysis*, W. H. Freeman | Charge balance method, Kw = 1.0e-14 at 25 °C, acetic acid pKa = 4.757 | `constants.py`, `chemistry.py` | Solutions manual (Ch. 9, "Monoprotic Acid-Base Equilibria", answers 9-27 to 9-30) confirms pH = pKa + log([A⁻]/[HA]) and the buffer-capacity concept. **pKa verified**: answer 9-41 states "pKa for acetic acid is 4.756" (Ka = 1.754×10⁻⁵). The model's Ka = 1.75×10⁻⁵ (pKa 4.757) is that value rounded to 3 significant figures; effect ≤ 0.001 pH. Edition of the student's copy ☐ |
+| 1 | Seborg, Edgar, Mellichamp & Doyle, *Process Dynamics and Control*, 4th ed., Wiley, 2016 | Linearization, transfer functions, Routh array, Padé approximation, PI control | `linear.py`, Theory page | **4th edition confirmed** (student's copy). **Padé: verified**: Section 6.2, p. 91, Eq. 6-29 (1/1 Padé) = the formula in `linear.loop_polynomials`. **Routh: verified**: Section 11.4.2, **printed p. 190** (student's excerpt, pp. 188–203); the text states that replacing e^(−θs) by a Padé approximation gives an *approximate* Routh analysis (our method for dead time), and (Section 11.4.1, after Eq. 11-91) that a stable 1st- or 2nd-order open loop with no time delay is stable for all positive Kc (our reason for the valve lag; test L8). **Ziegler–Nichols**: Section 12.3 cites Ziegler & Nichols (1942) and states the rules give a 1/4 decay ratio, "considered to be excessively oscillatory" (supports the README warning). **Continuous-cycling PI factors: verified**, Table 12.7 (PI: Kc = 0.45 Kcu, τI = Pu/1.2) = `linear.ziegler_nichols_pi`. Table 12.7 is in §12.5.1; the index lists Ziegler–Nichols on pp. 211 and 215 (Table 12.7's own page not in the excerpt; section and table number suffice) |
+| 2 | Ziegler & Nichols, "Optimum settings for automatic controllers," *Trans. ASME* 64 (1942) 759–768 | PI tuning Kc = 0.45 Kc,u, τI = Pu/1.2 | `linear.ziegler_nichols_pi`, Auto-tune button | **Cited by Seborg 4th ed., Section 12.3** (year 1942 confirmed). Seborg p. 200 names Ziegler and Nichols (1942) among four influential articles cited in Chapter 12. Full entry not needed (not required). **Factors verified via Seborg Table 12.7.** Seborg p. 200 names Ziegler and Nichols (1942) among four influential articles cited in Chapter 12. Full entry not needed (not required) |
+| 3 | Harris, *Quantitative Chemical Analysis*, W. H. Freeman | Charge balance method, Kw = 1.0e-14 at 25 °C, acetic acid pKa = 4.757 | `constants.py`, `chemistry.py` | Solutions manual (Ch. 9, "Monoprotic Acid-Base Equilibria", answers 9-27 to 9-30) confirms pH = pKa + log([A⁻]/[HA]) and the buffer-capacity concept. **pKa verified**: answer 9-41 states "pKa for acetic acid is 4.756" (Ka = 1.754×10⁻⁵). The model's Ka = 1.75×10⁻⁵ (pKa 4.757) is that value rounded to 3 significant figures; effect ≤ 0.001 pH. Book verified (student, Google Books): Harris, D. C., *Quantitative Chemical Analysis*, W. H. Freeman, 2010, ISBN 978-1-4292-3989-9, 719 pp. Edition number not cited (not shown on the page checked). |
 | 4 | Shinskey, F. G., *pH and pIon Control in Process and Waste Streams*, Wiley, 1973 | Background on why pH control is hard; staging | References page only | **Verified** (Google Books: Wiley, Nov. 2, 1973, 259 pp., ISBN 978-0-471-78640-5). Nothing quoted. |
-| 5 | McMillan, G. K., *Advanced pH Measurement and Control*, ISA | Background | References page only | **Found** on Google Books (https://www.google.com/books/edition/Advanced_Ph_Measurement_and_Control/eKtNUN1FeqEC); replaces the unverified "pH Measurement and Control, 2nd ed. 1994". Muse (search, not checked by the student): 3rd ed., ISA, 2005 (McMillan & Cameron), 4th ed. 2024. Which edition the Google Books page shows ☐ |
-| 6 | Lipták, B. G. (ed.), *Instrument Engineers' Handbook*, Vol. 2: Process Control and Optimization, CRC Press | pH-control background | References page only | **Found** on Google Books (https://www.google.com/books/edition/Instrument_Engineers_Handbook_Volume_Two/TxKynbyaIAMC); Seborg 4th ed. cites "Lipták, 2006". Muse (search): 4th ed., CRC Press, Sept. 2005, ISBN 978-0-8493-1081-2 (check digit valid; Seborg cites it as 2006, plausibly the copyright year). Confirm against the Google Books page ☐ |
+| 5 | McMillan, G. K., & Cameron, R. A., *Advanced pH Measurement and Control*, ISA, © 2005 | Background | References page only | **Verified** (student): copyright page © 2005 ISA, ISBN 1-55617-851-4 (hardback), author McMillan, Gregory K.; Google Books: McMillan & Cameron, ISA, ISBN 978-1-934394-43-4 (paperback, 294 pp.). Edition number not shown on the pages checked (Muse said 3rd ed.), so it is not cited. |
+| 6 | Lipták, B. G. (ed.), *Instrument Engineers' Handbook*, Vol. 2: Process Control and Optimization, CRC Press (Taylor & Francis), © 2005 | pH-control background | References page only | **Verified** (student): copyright page © 2005 Taylor & Francis (CRC Press), eBook ISBN 978-1-4200-6400-1; Google Books: hardcover ISBN 978-0-8493-1081-2 and the eBook, both 2,464 pp. Seborg cites it as "2006"; the copyright page says 2005. Edition number not shown on the pages checked (Muse said 4th ed.), so it is not cited. |
 | 7 | 40 CFR 133.102(c) | Default final band pH 6.0–9.0 (POTW secondary treatment) | Design helper defaults | **Verified** (eCFR text): "The effluent values for pH shall be maintained within the limits of 6.0 to 9.0 unless the publicly owned treatment works demonstrates that…" [49 FR 37006, Sept. 20, 1984; 49 FR 40405, Oct. 16, 1984]. Applies to POTWs and allows exceptions; industrial discharges follow their permit. |
 | 8 | Gustafsson & Waller, "Dynamic modeling and reaction invariant control of pH," *Chem. Eng. Sci.* 38 (1983) 389–398 | Origin of the reaction-invariant pH model | References page; `plant.py` approach | **Verified** via the reference list of T. K. Gustafsson, "pH Control" (web page, March 23, 1999, https://web.abo.fi/fak/tkf/rt/phcont/phcont.html), which lists exactly these details. |
 | 9 | McAvoy, Hsu & Lowenthal, "Dynamics of pH in controlled stirred tank reactors," *Ind. Eng. Chem. Process Des. Dev.* 11 (1972) 68–70 | Early pH CSTR dynamics (NaOH + acetic acid benchmark) | References page | **Verified** via the reference list of Sira-Ramírez & Pernía-Espinoza (2001), ref. 12, which gives exactly these details. |
@@ -2007,6 +2007,117 @@ ENTRIES = [
 ]
 
 
+# Plain-language explanations shown on the Theory page with each equation:
+# "plain" = what the equation says; "why" = why it matters in this tool.
+# Numbers quoted here come from the tests and the verified sources.
+EXPLAIN = {
+    "chemistry.fraction_ionized": (
+        "Acetic acid is a weak acid: only part of it gives up its H<sup>+</sup>. &alpha; is the fraction that has "
+        "(present as acetate, A<sup>&minus;</sup>). It is near 0 in strong acid, near 1 in base, and exactly 0.5 when "
+        "pH = pK<sub>a</sub> (4.76).",
+        "Acetate carries a negative charge, so &alpha; tells the charge balance how much of the acetic acid counts. "
+        "It is also what makes acetic acid a buffer: near pH 4.76, added caustic mostly turns HA into A<sup>&minus;</sup> "
+        "instead of changing the pH."),
+    "chemistry.charge_balance_residual": (
+        "Water is electrically neutral: total positive charge (H<sup>+</sup>, Na<sup>+</sup>) equals total negative "
+        "charge (OH<sup>&minus;</sup>, Cl<sup>&minus;</sup>, acetate). g is &ldquo;positive minus negative&rdquo;; the "
+        "correct pH is the one that makes g zero.",
+        "This is the one equation that turns what is in a tank into a pH. The tank balances only track chloride, "
+        "sodium and acetate; this equation converts them to pH at every instant of the simulation."),
+    "chemistry.solve_pH": (
+        "Bisection: try the middle of a range, keep the half that contains the answer, repeat. Because g always "
+        "decreases as pH rises there is exactly one answer, and halving an 18-pH-unit range about 38 times pins it "
+        "down to 10<sup>&minus;10</sup>.",
+        "It cannot fail or diverge, even at pH 7 where [H<sup>+</sup>] changes ten-million-fold, which is exactly "
+        "where faster methods like Newton&rsquo;s can break. Searching in pH (a log scale) keeps it equally accurate "
+        "from pH 1 to pH 13."),
+    "chemistry.buffer_capacity": (
+        "&beta; is how much strong base (mol/L) it takes to raise the pH by one unit. Large &beta;: the solution resists "
+        "pH change. Small &beta;: a tiny amount of caustic moves the pH a lot.",
+        "With HCl and no buffer, &beta; is smallest at pH 7, where both [H<sup>+</sup>] and [OH<sup>&minus;</sup>] are "
+        "tiny: that is why the gain explodes there. Acetic acid adds a bump in &beta; around pH 4.76, which is why "
+        "buffered feeds are easier to control."),
+    "titration.mix_with_reagent": (
+        "A component balance where the influent and the caustic stream meet: what flows in equals what flows out. "
+        "Chloride and acetate come only with the influent and get diluted; sodium comes from the caustic (and from "
+        "upstream stages).",
+        "A well-mixed tank at steady state holds exactly its mixed inlet, so this one balance gives the titration "
+        "curve and the steady state of every tank."),
+    "titration.equivalence_ratio": (
+        "Moles of base added = moles of acid present, so caustic flow &divide; influent flow = acid concentration "
+        "&divide; caustic concentration. For 0.01 M HCl and 1 M NaOH that is 1 % of the influent flow.",
+        "For HCl alone, this ratio gives exactly pH 7. It is where the titration curve is vertical, and so where "
+        "pH is hardest to control."),
+    "titration.process_gain": (
+        "How much the pH changes per unit of extra caustic flow: the slope of the titration curve. The top of the "
+        "fraction is how fast extra caustic changes the net charge; the bottom (Q&middot;&beta;) is how strongly the "
+        "solution resists.",
+        "This is the number that makes pH control hard. In the default case it rises about 5,000&times; from pH 3 to "
+        "pH 7 (from 12 to about 60,000 pH per m&sup3;/h) while the caustic flow changes by only 10 %."),
+    "plant.tank_derivatives": (
+        "For each tank: rate of change = what flows in &minus; what flows out. There is no reaction term, because "
+        "neutralization cannot create or destroy chloride, sodium or acetate (&ldquo;reaction invariants&rdquo;). The "
+        "last line says the delivered caustic flow lags behind the controller&rsquo;s command (valve lag).",
+        "Tracking these totals instead of [H<sup>+</sup>] keeps the equations simple and smooth (no stiffness), and pH "
+        "is computed from them by the charge balance. The valve lag is the third lag that makes a stability limit exist."),
+    "control.probe_update": (
+        "A pH probe does not read instantly: its reading creeps toward the true pH with time constant "
+        "&tau;<sub>m</sub>. Dead time &theta; (for example a sample line) delays the signal further. The formula is the "
+        "exact solution for one time step.",
+        "The controller only sees the probe&rsquo;s reading, not the true pH. These delays are why the measured pH "
+        "trails the tank (the dotted line in the Tool) and limit how hard the controller can push before it oscillates."),
+    "control.PIController.output": (
+        "The controller compares the set point with the measured pH (error e) and sets caustic flow = bias + "
+        "K<sub>c</sub> &times; (error + accumulated error / &tau;<sub>I</sub>). The P part reacts to the current error; "
+        "the I part removes any leftover offset. The output is clipped between 0 and the valve&rsquo;s maximum.",
+        "Anti-windup stops the accumulated error from growing while the valve is wide open. Without it, the pH "
+        "overshoots badly when an upset ends: in test K4 the peak reaches pH 9.97 without anti-windup, but only 4.14 with it."),
+    "linear.linearize_stage": (
+        "Close to a steady state, small changes behave like a simple first-order system: the pH responds to a step in "
+        "caustic flow like a tank filling, with time constant &tau; = V/Q, scaled by the gain K<sub>p</sub>.",
+        "This is what lets Laplace transforms and Routh&ndash;Hurwitz apply to a nonlinear process. K<sub>p</sub> equals "
+        "the slope of the titration curve, so the chemistry enters the control analysis through this one number."),
+    "linear.loop_polynomials": (
+        "The whole loop as blocks multiplied together: valve lag &times; tank &times; probe lag &times; dead time. Dead "
+        "time is not a ratio of polynomials, so the 1/1 Pad&eacute; approximation (Seborg Eq. 6-29) replaces it with one "
+        "that is, approximately.",
+        "Routh only works on polynomials, and this puts the loop in that form. The approximation was checked: the "
+        "Pad&eacute; stability limit is within 1.8 % of a simulation with a true 10 s delay."),
+    "linear.routh_array": (
+        "A table built from the characteristic polynomial&rsquo;s coefficients with a simple cross-multiply rule. Each "
+        "sign change down the first column means one root in the unstable right half-plane, so stability is decided "
+        "without finding any roots.",
+        "It turns &ldquo;is this loop stable?&rdquo; into algebra on K<sub>c</sub>. The tiny &epsilon; handles the "
+        "special case of a zero in the first column; it now scales with the coefficients (a flaw found by Gemini&rsquo;s review)."),
+    "linear.ultimate_gain_cubic": (
+        "For P-only control with three lags (valve, tank, probe), Routh gives a closed formula: the loop is stable "
+        "while K<sub>c</sub>K<sub>p</sub> &lt; a<sub>1</sub>a<sub>2</sub>/a<sub>3</sub> &minus; 1. At the limit "
+        "K<sub>c,u</sub> it oscillates forever, with period P<sub>u</sub>.",
+        "The lags give the numerator and the chemistry gives K<sub>p</sub> in the denominator, so the stable range "
+        "shrinks exactly as the gain grows (about 5,000&times; from pH 3 to 7) while P<sub>u</sub> (54 s here) does not "
+        "change at all. A brute-force simulation agrees to 0.06 %."),
+    "linear.ultimate_gain": (
+        "With dead time the polynomial is 4th order, so instead of a formula the code tries K<sub>c</sub> values, using "
+        "Routh as a yes/no stability test, and halves the gap until it finds the limit. The oscillation frequency then "
+        "comes from the s<sup>2</sup> row of the Routh array.",
+        "It shows how much dead time costs: at pH 4, a 10 s dead time cuts K<sub>c,u</sub> from 2.26 to 0.68 "
+        "(m&sup3;/h)/pH."),
+    "linear.ziegler_nichols_pi": (
+        "A classic tuning rule (Seborg Table 12.7): find the gain at which the loop just oscillates (K<sub>c,u</sub>) "
+        "and its period (P<sub>u</sub>), then use 45 % of that gain and an integral time of P<sub>u</sub>/1.2.",
+        "Auto-tune applies it to the Routh K<sub>c,u</sub>. It is deliberately aggressive (it aims for 1/4 decay, which "
+        "Seborg calls &ldquo;excessively oscillatory&rdquo;), which is why auto-tuned responses ring."),
+    "design.analyze_stage": (
+        "Rangeability: how far the caustic valve must turn down (largest needed flow &divide; smallest). Resolution: "
+        "the smallest change in flow, as % of the valve&rsquo;s maximum, that moves the outlet from the bottom to the "
+        "top of its pH band.",
+        "Resolution is why one tank fails: at pH 7 it needs 0.022 %, but a real valve manages about 1 % (Honeywell "
+        "datasheet). Staging splits the job so that each valve only needs coarse precision."),
+}
+for _entry in ENTRIES:
+    _entry["plain"], _entry["why"] = EXPLAIN[_entry["function"]]
+
+
 def function_for(entry):
     """Import and return the function (or method) named in an entry."""
     module_name, *attrs = entry["function"].split(".")
@@ -2514,6 +2625,12 @@ def test_stability_reports_all_three_disturbance_gains():
     out = mix_with_reagent(influent_stream(si(F), 0.01, 0.005), si(stage["FR"]), 1.0)
     expected = -fraction_ionized(out.pH) / buffer_capacity(out.pH, out.w) * F / Q
     assert stage["K_Cw"] == pytest.approx(expected, rel=1e-9)
+
+
+def test_every_theory_entry_has_a_plain_explanation():
+    """Each equation on the Theory page says what it means and why it matters."""
+    for e in _strict_json(api.theory()):
+        assert len(e["plain"]) > 80 and len(e["why"]) > 80, e["title"]
 ```
 
 ---
