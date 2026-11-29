@@ -251,6 +251,7 @@ Prompts are verbatim. Several were screenshots or files only; those are describe
 | 41 | `Your drafts are good and I checked the live site it looks good` | What I Learned kept as drafted, with a note that Claude Code drafted it and the student approved it; live-site check recorded as done by the student |
 | 42 | `Add easy to explain explanations to each E on the theory section on the website for what the equation is and how its relevant` / `I mean do them all not just the Es` | Plain-language "What it says" and "Why it matters" added to all 17 Theory cards (stored with the equation list; test checks none is missing) |
 | 43 | `they arent on the website yet` | Deploy was correct; the browser was showing cached files (GitHub Pages caches up to 10 min, and the Theory text comes from Python files fetched by a background worker). Added a build version stamp (?v=…) on every page, script, stylesheet and data fetch; browser test now checks the 17 explanation boxes |
+| 44 | `https://youtu.be/o7qd1ESr0rk` | Video embedded on the Video page (privacy-enhanced YouTube embed, responsive, direct link as fallback); transcript to follow |
 
 ---
 
