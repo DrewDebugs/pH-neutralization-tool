@@ -78,7 +78,7 @@ def copy_model():
 # ------------------------------------------------------------ AI-section documents
 AI_DOC_SOURCES = ["docs/PLAN_v1.md", "docs/REFERENCE_CHECKLIST.md", "docs/HAND_CALCULATIONS.md", "docs/ai-log/*.md",
                   "docs/review/*.md", "docs/review/archive/*.md", "docs/review/muse-harness-original/*.md",
-                  "tools/compare/README.md"]
+                  "tools/compare/README.md", "docs/video/*.md"]
 AI_DOC_SKIP = {"02_REVIEW_BUNDLE.md"}      # 130 KB of code; it is in the repository
 
 

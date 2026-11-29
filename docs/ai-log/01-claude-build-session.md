@@ -2,7 +2,7 @@
 
 - **Tool:** Claude Code (Anthropic), cloud session, with access to this repository
 - **Model:** Opus 5.5 (Medium)
-- **Dates:** 2026-11-23 to 2026-11-28 (continuing)
+- **Dates:** 2026-11-23 to 2026-11-29
 - **Role of the AI:** wrote the plan, all code, tests and website; deployed to GitHub Pages
 - **Role of the student:** wrote the requirements, answered design questions, approved
   actions, verifies sources, and must explain every equation and line
@@ -252,6 +252,8 @@ Prompts are verbatim. Several were screenshots or files only; those are describe
 | 42 | `Add easy to explain explanations to each E on the theory section on the website for what the equation is and how its relevant` / `I mean do them all not just the Es` | Plain-language "What it says" and "Why it matters" added to all 17 Theory cards (stored with the equation list; test checks none is missing) |
 | 43 | `they arent on the website yet` | Deploy was correct; the browser was showing cached files (GitHub Pages caches up to 10 min, and the Theory text comes from Python files fetched by a background worker). Added a build version stamp (?v=…) on every page, script, stylesheet and data fetch; browser test now checks the 17 explanation boxes |
 | 44 | `https://youtu.be/o7qd1ESr0rk` | Video embedded on the Video page (privacy-enhanced YouTube embed, responsive, direct link as fallback); transcript to follow |
+| 45 | [pasted the video's YouTube transcript, 217 lines] | Parsed (each timestamp checked against YouTube's spelled-out duration) |
+| 46 | `Put the transcripts on then update prompts then that is the end of the project` | Transcript on the Video page (verbatim, clickable timestamps) and in `docs/video/transcript.md`; prompt list completed; project closed |
 
 ---
 
